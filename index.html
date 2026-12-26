@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>레시피·실습 노트 (빈 노트)</title>
+<style>
+/*
+ * Visual Concept Exploration (own-look.md):
+ * 1. Stainless-steel kitchen prep counter & order-ticket rail (brushed cool gray #E8ECEA, crisp thermal-white tickets, gochujang-red #C43D29 marks, scallion-green #286B49 checks)
+ * 2. Dark walnut butcher block with brass-clipped cream cards (warm brown #3A2A1E, ivory #F7F1E6)
+ * 3. Terracotta earthenware pot & rice-paper apron pocket (#C86D51, #FAF4EB)
+ *
+ * Chosen: (1) Stainless-steel kitchen prep counter & order-ticket rail.
+ * Ground: Brushed cool stainless tint (#E9EDEB light / #15191B dark).
+ * Cards: Crisp ticket white (#FFFFFF light / #1E2427 dark) with clean hairline edges, zero clutter.
+ * Display font: Do Hyeon; Reading font: Pretendard; Numbers/Timers: JetBrains Mono.
+ */
+
+:root {
+  --bg: #E9EDEB;
+  --bg-subtle: #DCE3E0;
+  --surface: #FFFFFF;
+  --surface-elevated: #F5F7F6;
+  --text: #18201E;
+  --text-muted: #52615C;
+  --border: #CFD8D4;
+  --accent: #C43D29;
+  --accent-soft: #FBECE9;
+  --accent-text: #FFFFFF;
+  --ok: #266A48;
+  --ok-soft: #E6F2EC;
+  --warn: #A86300;
+  --warn-soft: #FDF3E1;
+  --shadow: 0 2px 10px rgba(18, 28, 24, 0.06);
+  --shadow-lg: 0 10px 32px rgba(18, 28, 24, 0.16);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14191B;
+    --bg-subtle: #1C2326;
+    --surface: #1F272A;
+    --surface-elevated: #273135;
+    --text: #EDF2F0;
+    --text-muted: #9BA9A4;
+    --border: #334045;
+    --accent: #E05A45;
+    --accent-soft: #3A221F;
+    --accent-text: #FFFFFF;
+    --ok: #4CAE7E;
+    --ok-soft: #1B3328;
+    --warn: #E2A23B;
+    --warn-soft: #362A16;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.45);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100%;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Shell */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 720px) {
+  .app {
+    padding: 24px 28px calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-pic {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: "Do Hyeon", Pretendard, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.icon-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Quick stats rail */
+.stats-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  min-width: 0;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-value {
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Top Nav Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.tab-btn:active { transform: scale(0.96); }
+
+.tab-btn.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
+}
+
+/* Search */
+.search-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.search-wrap .glyph {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 42px 10px 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 15px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+}
+
+.search-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.search-clear.visible { display: flex; }
+
+/* Recipe Grid */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.ticket:active {
+  transform: scale(0.985);
+}
+
+.ticket-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ticket-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ticket-cat.exam {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ticket-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.ticket-title {
+  margin: 0;
+  font-family: "Do Hyeon", Pretendard, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.ticket-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ticket-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ticket-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ticket-progress.done {
+  color: var(--ok);
+}
+
+.practice-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+/* Converter view */
+.conv-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.conv-title {
+  margin: 0 0 12px;
+  font-family: "Do Hyeon", Pretendard, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.conv-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px 84px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.conv-input, .conv-select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  font-size: 15px;
+  width: 100%;
+}
+
+.conv-result {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.conv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.conv-table th, .conv-table td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.conv-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.conv-table td:last-child, .conv-table th:last-child {
+  text-align: right;
+}
+
+.conv-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* AI prompt link */
+.prompt-card {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  min-height: 52px;
+}
+
+.prompt-card:active {
+  transform: scale(0.99);
+}
+
+.prompt-card strong {
+  display: block;
+  font-size: 14px;
+}
+
+.prompt-card span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Sheet / Modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 22, 20, 0.54);
+  z-index: 40;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay.open {
+  display: flex;
+}
+
+@media (min-width: 720px) {
+  .overlay {
+    align-items: center;
+    padding: 20px;
+  }
+}
+
+.sheet {
+  width: 100%;
+  max-width: 680px;
+  max-height: 92dvh;
+  background: var(--bg);
+  border-radius: 22px 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+@media (min-width: 720px) {
+  .sheet {
+    border-radius: 20px;
+    max-height: 88dvh;
+  }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet-head-title {
+  margin: 0;
+  font-family: "Do Hyeon", Pretendard, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sheet-body {
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Scale pills */
+.scale-group {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.scale-btn {
+  min-width: 44px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scale-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Checklist items */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.check-item:active {
+  background: var(--bg-subtle);
+}
+
+.check-box {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+
+.check-item.checked .check-box {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.check-text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.45;
+  min-width: 0;
+}
+
+.check-item.checked .check-text {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.step-num {
+  display: inline-block;
+  min-width: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.check-item.checked .step-num {
+  color: var(--text-muted);
+}
+
+/* Timer box */
+.timer-display {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.03em;
+  padding: 8px 0 12px;
+}
+
+.timer-display.done {
+  color: var(--accent);
+}
+
+.timer-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.chip-btn {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip-btn:active { transform: scale(0.96); }
+
+.timer-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  flex: 1;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.1s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn.ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+.btn.danger {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Note & Tips */
+.tip-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--text);
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  font-size: 15px;
+  outline: none;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--accent);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.confirm-bar {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+}
+.confirm-bar.open { display: flex; }
+
+/* Stamp toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text);
+  color: var(--surface);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Bottom floating add button on narrow screens */
+.fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  min-height: 54px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  z-index: 20;
+}
+.fab:active { transform: scale(0.96); }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="glyph-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+    </symbol>
+    <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+    </symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+    </symbol>
+    <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"/><path d="M12 5v14"/>
+    </symbol>
+    <symbol id="glyph-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>
+    </symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>
+    </symbol>
+    <symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </symbol>
+    <symbol id="glyph-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6 9 17l-5-5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <span class="brand-pic" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:#C43D29;color:#fff;width:44px;height:44px;flex-shrink:0;font-size:22px;">🍳</span>
+      <div>
+        <h1 class="brand-title">레시피·실습 노트</h1>
+        <p class="brand-sub">계량·순서 체크·타이머·실습 메모</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-open-conv" type="button" aria-label="계량 변환기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-utensils"></use></svg>
+        <span>계량</span>
+      </button>
+    </div>
+  </header>
+
+
+
+  <div class="tabs" role="tablist" id="cat-tabs">
+    <button class="tab-btn active" data-cat="전체" type="button">전체</button>
+    <button class="tab-btn" data-cat="한식" type="button">한식</button>
+    <button class="tab-btn" data-cat="양식" type="button">양식</button>
+    <button class="tab-btn" data-cat="중식" type="button">중식</button>
+    <button class="tab-btn" data-cat="일식" type="button">일식</button>
+  </div>
+
+  <div id="list-view">
+    <div class="search-wrap">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <input class="search-input" id="search-input" type="search" placeholder="요리명이나 재료 검색 (예: 쇠고기, 시금치)">
+      <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+
+    <div class="recipe-grid" id="recipe-grid"></div>
+
+
+  </div>
+</div>
+
+<button class="fab" id="btn-add" type="button">
+  <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+  <span>새 레시피</span>
+</button>
+
+<!-- Recipe Detail Sheet -->
+<div class="overlay" id="detail-overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 class="sheet-head-title" id="detail-title">레시피</h2>
+      <div style="display:flex;gap:6px;">
+        <button class="icon-btn" id="detail-edit" type="button" aria-label="수정">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+        </button>
+        <button class="icon-btn" id="detail-close" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="ticket-cat" id="detail-cat">한식</span>
+          <span class="ticket-time mono" id="detail-time"></span>
+        </div>
+        <span class="practice-pill" id="detail-stat-badge">실습 0회</span>
+      </div>
+
+      <!-- Ingredients -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">재료 · 계량</h3>
+          <div class="scale-group" role="group" aria-label="분량 배율">
+            <button class="scale-btn" data-scale="0.5" type="button">×0.5</button>
+            <button class="scale-btn active" data-scale="1" type="button">×1</button>
+            <button class="scale-btn" data-scale="2" type="button">×2</button>
+            <button class="scale-btn" data-scale="4" type="button">×4</button>
+          </div>
+        </div>
+        <div class="check-list" id="detail-ingredients"></div>
+      </section>
+
+      <!-- Steps -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">조리 순서</h3>
+          <button class="chip-btn" id="btn-reset-checks" type="button">체크 초기화</button>
+        </div>
+        <div class="check-list" id="detail-steps"></div>
+      </section>
+
+      <!-- Timer -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">조리 타이머</h3>
+          <span id="timer-status" style="font-size:13px;color:var(--text-muted);">대기 중</span>
+        </div>
+        <div class="timer-display" id="timer-display">05:00</div>
+        <div class="timer-presets">
+          <button class="chip-btn" data-sec="60" type="button">1분</button>
+          <button class="chip-btn" data-sec="180" type="button">3분</button>
+          <button class="chip-btn" data-sec="300" type="button">5분</button>
+          <button class="chip-btn" data-sec="600" type="button">10분</button>
+          <button class="chip-btn" data-sec="1200" type="button">20분</button>
+          <button class="chip-btn" data-sec="3000" type="button">50분</button>
+        </div>
+        <div class="timer-controls">
+          <button class="btn primary" id="timer-toggle" type="button">시작</button>
+          <button class="btn" id="timer-reset" type="button">초기화</button>
+        </div>
+      </section>
+
+      <!-- Tips -->
+      <section class="panel" id="detail-tip-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">핵심 포인트 · 주의사항</h3>
+        </div>
+        <div class="tip-box" id="detail-tip"></div>
+      </section>
+
+      <!-- Personal Memo -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">나의 실습 메모</h3>
+          <span id="note-saved-hint" style="font-size:12px;color:var(--ok);"></span>
+        </div>
+        <div class="field">
+          <textarea id="detail-note" placeholder="예: 소금은 조금 줄이기, 쇠고기는 키친타월로 핏물 충분히 빼기"></textarea>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px;">
+          <button class="btn" id="btn-save-note" type="button">메모 저장</button>
+          <button class="btn ok" id="btn-mark-done" type="button">오늘 실습 완료!</button>
+        </div>
+      </section>
+
+      <!-- Delete confirmation inside sheet -->
+      <div class="confirm-bar" id="delete-confirm">
+        <div style="font-size:14px;font-weight:600;">이 레시피와 체크 기록을 삭제할까요?</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" id="btn-cancel-delete" type="button">취소</button>
+          <button class="btn danger" id="btn-confirm-delete" type="button">삭제하기</button>
+        </div>
+      </div>
+
+      <button class="btn danger" id="btn-ask-delete" type="button" style="margin-top:2px;">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
+        <span>레시피 삭제</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Sheet -->
+<div class="overlay" id="form-overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 class="sheet-head-title" id="form-title">새 레시피 추가</h2>
+      <button class="icon-btn" id="form-close" type="button" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <form id="recipe-form" novalidate style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label for="f-title">요리 이름 *</label>
+          <input id="f-title" type="text" required placeholder="예: 제육볶음, 생선전">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-cat">분류</label>
+            <select id="f-cat">
+              <option value="한식">한식</option>
+              <option value="양식">양식</option>
+              <option value="중식">중식</option>
+              <option value="일식">일식</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-time">소요 시간(분)</label>
+            <input id="f-time" type="number" min="0" max="600" placeholder="30">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-desc">한 줄 설명</label>
+          <input id="f-desc" type="text" placeholder="예: 색감과 채 썰기 일정함이 핵심">
+        </div>
+        <div class="field">
+          <label for="f-ing">재료 (한 줄에 하나씩)</label>
+          <textarea id="f-ing" placeholder="쇠고기(우둔) 60g&#10;당근 30g&#10;진간장 1큰술"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-steps">조리 순서 (한 줄에 하나씩)</label>
+          <textarea id="f-steps" placeholder="재료 손질 및 채 썰기&#10;고기 밑간하기&#10;팬에 볶아 완성"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-tips">핵심 포인트 · 팁</label>
+          <textarea id="f-tips" placeholder="예: 채소는 색이 연한 것부터 볶기"></textarea>
+        </div>
+        <button class="btn primary" id="btn-save-recipe" type="button">저장하기</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Converter Sheet -->
+<div class="overlay" id="conv-overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 class="sheet-head-title">계량 변환기</h2>
+      <button class="icon-btn" id="conv-close" type="button" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="conv-card">
+        <h3 class="conv-title">빠른 부피 변환</h3>
+        <div class="conv-row">
+          <input class="conv-input mono" id="conv-val" type="number" step="0.1" min="0" value="1">
+          <select class="conv-select" id="conv-unit">
+            <option value="tbsp">큰술(T)</option>
+            <option value="tsp">작은술(t)</option>
+            <option value="cup">컵(cup)</option>
+            <option value="ml">ml</option>
+          </select>
+          <span style="text-align:center;font-size:13px;color:var(--text-muted);">기준</span>
+        </div>
+        <div class="conv-result">
+          <span style="font-size:14px;color:var(--text-muted);">환산 결과</span>
+          <strong class="mono" id="conv-out" style="font-size:16px;">15ml · 3t · 0.08컵</strong>
+        </div>
+      </div>
+
+      <div class="conv-card">
+        <h3 class="conv-title">자주 쓰는 양념 1큰술(15ml) 기준</h3>
+        <table class="conv-table">
+          <thead>
+            <tr><th>재료</th><th>1작은술 (5ml)</th><th>1큰술 (15ml)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>물 · 간장 · 식초</td><td class="mono">5g</td><td class="mono">15g</td></tr>
+            <tr><td>설탕</td><td class="mono">4g</td><td class="mono">12g</td></tr>
+            <tr><td>소금</td><td class="mono">5g</td><td class="mono">15g</td></tr>
+            <tr><td>고춧가루</td><td class="mono">2g</td><td class="mono">6g</td></tr>
+            <tr><td>참기름 · 식용유</td><td class="mono">4.5g</td><td class="mono">13.5g</td></tr>
+            <tr><td>고추장 · 된장</td><td class="mono">6g</td><td class="mono">18g</td></tr>
+            <tr><td>다진 마늘</td><td class="mono">5g</td><td class="mono">15g</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const DEFAULT_RECIPES = [];
+
+  // Storage helpers (one key per record, never overwrite on load)
+  let _storageAvailable = true;
+  try {
+    const _t = "__recipe_test__";
+    window.localStorage.setItem(_t, "1");
+    window.localStorage.removeItem(_t);
+  } catch {
+    _storageAvailable = false;
+  }
+  const _memStore = new Map();
+  const store = {
+    getItem(k) {
+      try { return window.store.getItem(k); }
+      catch { return _memStore.has(k) ? _memStore.get(k) : null; }
+    },
+    setItem(k, v) {
+      try { window.store.setItem(k, v); }
+      catch { _memStore.set(k, String(v)); }
+    },
+    removeItem(k) {
+      try { window.store.removeItem(k); }
+      catch { _memStore.delete(k); }
+    }
+  };
+
+  const KEY_IDS = "recipe-empty:ids";
+  const KEY_RECIPE_PREFIX = "recipe-empty:item:";
+  const KEY_CHECK_PREFIX = "recipe-empty:check:";
+  const KEY_NOTE_PREFIX = "recipe-empty:note:";
+  const KEY_STAT_PREFIX = "recipe-empty:stat:";
+
+  function safeParse(str, fallback) {
+    if (str === null || str === undefined || str === "") return fallback;
+    try {
+      const val = JSON.parse(str);
+      return val === null || val === undefined ? fallback : val;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function loadRecipes() {
+    const rawIds = store.getItem(KEY_IDS);
+    if (rawIds === null) {
+      return DEFAULT_RECIPES.map(r => Object.assign({}, r));
+    }
+    const ids = safeParse(rawIds, []);
+    const list = [];
+    for (const id of ids) {
+      const raw = store.getItem(KEY_RECIPE_PREFIX + id);
+      if (raw) {
+        const obj = safeParse(raw, null);
+        if (obj && obj.id) list.push(obj);
+      }
+    }
+    return list;
+  }
+
+  function persistSeedIfNeeded() {
+    if (store.getItem(KEY_IDS) !== null) return;
+    const ids = DEFAULT_RECIPES.map(r => r.id);
+    store.setItem(KEY_IDS, JSON.stringify(ids));
+    for (const r of DEFAULT_RECIPES) {
+      store.setItem(KEY_RECIPE_PREFIX + r.id, JSON.stringify(r));
+    }
+  }
+
+  function getChecks(id) {
+    const raw = store.getItem(KEY_CHECK_PREFIX + id);
+    const parsed = safeParse(raw, null);
+    if (!parsed || typeof parsed !== "object") return { ing: [], step: [] };
+    return {
+      ing: Array.isArray(parsed.ing) ? parsed.ing : [],
+      step: Array.isArray(parsed.step) ? parsed.step : []
+    };
+  }
+
+  function saveChecks(id, checks) {
+    persistSeedIfNeeded();
+    store.setItem(KEY_CHECK_PREFIX + id, JSON.stringify(checks));
+  }
+
+  function getNote(id) {
+    return store.getItem(KEY_NOTE_PREFIX + id) || "";
+  }
+
+  function saveNote(id, text) {
+    store.setItem(KEY_NOTE_PREFIX + id, text);
+  }
+
+  function getStat(id) {
+    const raw = store.getItem(KEY_STAT_PREFIX + id);
+    const parsed = safeParse(raw, null);
+    if (!parsed || typeof parsed !== "object") return { count: 0, last: "" };
+    return { count: Number(parsed.count) || 0, last: parsed.last || "" };
+  }
+
+  function saveStat(id, stat) {
+    store.setItem(KEY_STAT_PREFIX + id, JSON.stringify(stat));
+  }
+
+  // State
+  let recipes = loadRecipes();
+  let activeCat = "전체";
+  let searchQuery = "";
+  let currentId = null;
+  let editingId = null;
+  let currentScale = 1;
+
+  // Timer state
+  let timerTotalSec = 300;
+  let timerRemainSec = 300;
+  let timerInterval = null;
+
+  // DOM refs
+  const grid = document.getElementById("recipe-grid");
+  const statRecipes = document.getElementById("stat-recipes");
+  const statPractices = document.getElementById("stat-practices");
+  const statToday = document.getElementById("stat-today");
+  const searchInput = document.getElementById("search-input");
+  const searchClear = document.getElementById("search-clear");
+
+  const detailOverlay = document.getElementById("detail-overlay");
+  const formOverlay = document.getElementById("form-overlay");
+  const convOverlay = document.getElementById("conv-overlay");
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  }
+
+  function fmtToday() {
+    const d = new Date();
+    return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function fmtFullDate() {
+    const d = new Date();
+    return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  // Scale leading/inline numbers like "60g", "0.5큰술", "1.5대"
+  function scaleIngredient(text, factor) {
+    if (factor === 1) return text;
+    return text.replace(/(\d+(?:\.\d+)?)(?=\s*(?:g|kg|ml|l|L|큰술|작은술|컵|개|대|cm|장|마리|모|톨|쪽|줄기|봉))/, (match) => {
+      const n = parseFloat(match) * factor;
+      return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
+    });
+  }
+
+  function renderStats() {
+    if (!statRecipes || !statPractices || !statToday) return;
+    statRecipes.textContent = String(recipes.length);
+    let total = 0;
+    for (const r of recipes) {
+      total += (getStat(r.id).count || 0);
+    }
+    statPractices.textContent = String(total);
+    statToday.textContent = fmtToday();
+  }
+
+  function renderGrid() {
+    renderStats();
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = recipes.filter(r => {
+      const catOk = activeCat === "전체" || r.cat === activeCat;
+      if (!catOk) return false;
+      if (!q) return true;
+      const blob = [r.title, r.desc || "", r.cat, ...(r.ingredients || [])].join(" ").toLowerCase();
+      return blob.includes(q);
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = recipes.length === 0 ? `<div class="empty-state">아직 저장된 레시피가 없어요.<br>오른쪽 아래 <strong>+ 새 레시피</strong>로 첫 레시피를 추가해 보세요!</div>` : `<div class="empty-state">조건에 맞는 레시피가 없어요.<br>오른쪽 아래 <strong>+ 새 레시피</strong>로 직접 추가해 보세요!</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(r => {
+      const checks = getChecks(r.id);
+      const stepTotal = (r.steps || []).length;
+      const stepDone = (checks.step || []).length;
+      const allDone = stepTotal > 0 && stepDone >= stepTotal;
+      const stat = getStat(r.id);
+      const catClass = r.cat === "한식" ? "ticket-cat exam" : "ticket-cat";
+
+      return `
+        <button class="ticket" type="button" data-id="${escapeHtml(r.id)}">
+          <div class="ticket-top">
+            <span class="${catClass}">${escapeHtml(r.cat)}</span>
+            <span class="ticket-time mono">
+              <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+              ${escapeHtml(r.time || "-")}분
+            </span>
+          </div>
+          <h3 class="ticket-title">${escapeHtml(r.title)}</h3>
+          <p class="ticket-desc">${escapeHtml(r.desc || "재료 " + (r.ingredients || []).length + "개 · 순서 " + stepTotal + "단계")}</p>
+          <div class="ticket-meta">
+            <span class="ticket-progress ${allDone ? "done" : ""}">
+              <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+              순서 ${stepDone}/${stepTotal}
+            </span>
+            ${stat.count > 0 ? `<span class="practice-pill">실습 ${stat.count}회</span>` : `<span>재료 ${(r.ingredients || []).length}개</span>`}
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    grid.querySelectorAll(".ticket").forEach(btn => {
+      btn.addEventListener("click", () => openDetail(btn.dataset.id));
+    });
+  }
+
+  function openOverlay(el) {
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+  }
+
+  function closeOverlay(el) {
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+  }
+
+  function openDetail(id) {
+    const r = recipes.find(x => x.id === id);
+    if (!r) return;
+    currentId = id;
+    currentScale = 1;
+    document.getElementById("delete-confirm").classList.remove("open");
+    document.getElementById("note-saved-hint").textContent = "";
+
+    document.getElementById("detail-title").textContent = r.title;
+    const catEl = document.getElementById("detail-cat");
+    catEl.textContent = r.cat;
+    catEl.className = r.cat === "한식" ? "ticket-cat exam" : "ticket-cat";
+    document.getElementById("detail-time").textContent = `${r.time || "-"}분`;
+
+    const stat = getStat(id);
+    document.getElementById("detail-stat-badge").textContent =
+      stat.count > 0 ? `실습 ${stat.count}회 · 최근 ${stat.last}` : "아직 실습 전";
+
+    document.querySelectorAll(".scale-btn").forEach(b => {
+      b.classList.toggle("active", parseFloat(b.dataset.scale) === currentScale);
+    });
+
+    const tipPanel = document.getElementById("detail-tip-panel");
+    if (r.tips && r.tips.trim()) {
+      tipPanel.style.display = "block";
+      document.getElementById("detail-tip").textContent = r.tips;
+    } else {
+      tipPanel.style.display = "none";
+    }
+
+    document.getElementById("detail-note").value = getNote(id);
+
+    renderDetailChecks();
+    openOverlay(detailOverlay);
+  }
+
+  function renderDetailChecks() {
+    const r = recipes.find(x => x.id === currentId);
+    if (!r) return;
+    const checks = getChecks(currentId);
+    const ingDone = new Set(checks.ing || []);
+    const stepDone = new Set(checks.step || []);
+
+    const ingWrap = document.getElementById("detail-ingredients");
+    ingWrap.innerHTML = (r.ingredients || []).map((item, idx) => {
+      const done = ingDone.has(idx);
+      const label = scaleIngredient(item, currentScale);
+      return `
+        <button class="check-item ${done ? "checked" : ""}" type="button" data-kind="ing" data-idx="${idx}">
+          <span class="check-box">${done ? `<svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg>` : ""}</span>
+          <span class="check-text">${escapeHtml(label)}</span>
+        </button>
+      `;
+    }).join("");
+
+    const stepWrap = document.getElementById("detail-steps");
+    stepWrap.innerHTML = (r.steps || []).map((step, idx) => {
+      const done = stepDone.has(idx);
+      return `
+        <button class="check-item ${done ? "checked" : ""}" type="button" data-kind="step" data-idx="${idx}">
+          <span class="check-box">${done ? `<svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg>` : ""}</span>
+          <span class="check-text"><span class="step-num">${idx + 1}.</span>${escapeHtml(step)}</span>
+        </button>
+      `;
+    }).join("");
+
+    document.querySelectorAll("#detail-ingredients .check-item, #detail-steps .check-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const kind = btn.dataset.kind;
+        const idx = parseInt(btn.dataset.idx, 10);
+        const cur = getChecks(currentId);
+        const arr = new Set(cur[kind] || []);
+        if (arr.has(idx)) arr.delete(idx); else arr.add(idx);
+        cur[kind] = Array.from(arr);
+        saveChecks(currentId, cur);
+        renderDetailChecks();
+        renderGrid();
+      });
+    });
+  }
+
+  // Timer
+  const timerDisplay = document.getElementById("timer-display");
+  const timerStatus = document.getElementById("timer-status");
+  const timerToggle = document.getElementById("timer-toggle");
+
+  function playChime() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.6);
+    } catch {}
+  }
+
+  function renderTimer() {
+    const m = Math.floor(timerRemainSec / 60);
+    const s = timerRemainSec % 60;
+    timerDisplay.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    timerDisplay.classList.toggle("done", timerRemainSec === 0);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    timerToggle.textContent = "시작";
+  }
+
+  document.querySelectorAll(".timer-presets .chip-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      stopTimer();
+      timerTotalSec = parseInt(btn.dataset.sec, 10);
+      timerRemainSec = timerTotalSec;
+      timerStatus.textContent = "준비됨";
+      renderTimer();
+    });
+  });
+
+  timerToggle.addEventListener("click", () => {
+    if (timerInterval) {
+      stopTimer();
+      timerStatus.textContent = "일시정지";
+      return;
+    }
+    if (timerRemainSec <= 0) timerRemainSec = timerTotalSec;
+    timerStatus.textContent = "진행 중";
+    timerToggle.textContent = "일시정지";
+    timerInterval = setInterval(() => {
+      timerRemainSec -= 1;
+      if (timerRemainSec <= 0) {
+        timerRemainSec = 0;
+        renderTimer();
+        stopTimer();
+        timerStatus.textContent = "완료!";
+        playChime();
+        toast("타이머가 끝났어요!");
+      } else {
+        renderTimer();
+      }
+    }, 1000);
+  });
+
+  document.getElementById("timer-reset").addEventListener("click", () => {
+    stopTimer();
+    timerRemainSec = timerTotalSec;
+    timerStatus.textContent = "대기 중";
+    renderTimer();
+  });
+
+  // Scale buttons
+  document.querySelectorAll(".scale-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentScale = parseFloat(btn.dataset.scale);
+      document.querySelectorAll(".scale-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderDetailChecks();
+    });
+  });
+
+  // Reset checks
+  document.getElementById("btn-reset-checks").addEventListener("click", () => {
+    if (!currentId) return;
+    saveChecks(currentId, { ing: [], step: [] });
+    renderDetailChecks();
+    renderGrid();
+    toast("체크를 초기화했어요");
+  });
+
+  // Save note
+  document.getElementById("btn-save-note").addEventListener("click", () => {
+    if (!currentId) return;
+    const val = document.getElementById("detail-note").value;
+    saveNote(currentId, val);
+    document.getElementById("note-saved-hint").textContent = "저장됨";
+    toast("실습 메모를 저장했어요");
+  });
+
+  // Mark practice done
+  document.getElementById("btn-mark-done").addEventListener("click", () => {
+    if (!currentId) return;
+    const st = getStat(currentId);
+    st.count = (st.count || 0) + 1;
+    st.last = fmtFullDate();
+    saveStat(currentId, st);
+    document.getElementById("detail-stat-badge").textContent = `실습 ${st.count}회 · 최근 ${st.last}`;
+    renderGrid();
+    toast(`실습 ${st.count}회 완료 도장 쾅!`);
+  });
+
+  // Delete inside detail
+  const deleteConfirm = document.getElementById("delete-confirm");
+  document.getElementById("btn-ask-delete").addEventListener("click", () => {
+    deleteConfirm.classList.add("open");
+  });
+  document.getElementById("btn-cancel-delete").addEventListener("click", () => {
+    deleteConfirm.classList.remove("open");
+  });
+  document.getElementById("btn-confirm-delete").addEventListener("click", () => {
+    if (!currentId) return;
+    persistSeedIfNeeded();
+    recipes = recipes.filter(r => r.id !== currentId);
+    store.setItem(KEY_IDS, JSON.stringify(recipes.map(r => r.id)));
+    store.removeItem(KEY_RECIPE_PREFIX + currentId);
+    store.removeItem(KEY_CHECK_PREFIX + currentId);
+    store.removeItem(KEY_NOTE_PREFIX + currentId);
+    store.removeItem(KEY_STAT_PREFIX + currentId);
+    currentId = null;
+    closeOverlay(detailOverlay);
+    renderGrid();
+    toast("레시피를 삭제했어요");
+  });
+
+  // Add / Edit form
+  function openForm(recipe) {
+    editingId = recipe ? recipe.id : null;
+    document.getElementById("form-title").textContent = recipe ? "레시피 수정" : "새 레시피 추가";
+    document.getElementById("f-title").value = recipe ? recipe.title : "";
+    document.getElementById("f-cat").value = recipe ? recipe.cat : "한식";
+    document.getElementById("f-time").value = recipe && recipe.time ? recipe.time : "";
+    document.getElementById("f-desc").value = recipe ? (recipe.desc || "") : "";
+    document.getElementById("f-ing").value = recipe ? (recipe.ingredients || []).join("\n") : "";
+    document.getElementById("f-steps").value = recipe ? (recipe.steps || []).join("\n") : "";
+    document.getElementById("f-tips").value = recipe ? (recipe.tips || "") : "";
+    openOverlay(formOverlay);
+  }
+
+  document.getElementById("btn-add").addEventListener("click", () => openForm(null));
+  document.getElementById("detail-edit").addEventListener("click", () => {
+    const r = recipes.find(x => x.id === currentId);
+    if (!r) return;
+    closeOverlay(detailOverlay);
+    openForm(r);
+  });
+
+  function handleSaveRecipe(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    try {
+      const titleInput = document.getElementById("f-title");
+      const title = titleInput.value.trim();
+      if (!title) {
+        toast("요리 이름을 입력해 주세요");
+        titleInput.focus();
+        return;
+      }
+
+      persistSeedIfNeeded();
+      const id = editingId || ("r_" + Date.now().toString(36));
+      const item = {
+        id,
+        title,
+        cat: document.getElementById("f-cat").value,
+        time: parseInt(document.getElementById("f-time").value, 10) || 0,
+        desc: document.getElementById("f-desc").value.trim(),
+        ingredients: document.getElementById("f-ing").value.split("\n").map(s => s.trim()).filter(Boolean),
+        steps: document.getElementById("f-steps").value.split("\n").map(s => s.trim()).filter(Boolean),
+        tips: document.getElementById("f-tips").value.trim()
+      };
+
+      store.setItem(KEY_RECIPE_PREFIX + id, JSON.stringify(item));
+      if (!editingId) {
+        recipes.unshift(item);
+        store.setItem(KEY_IDS, JSON.stringify(recipes.map(r => r.id)));
+        toast(_storageAvailable ? "새 레시피를 저장했어요" : "임시 저장됨 (이 창을 닫으면 사라져요)");
+      } else {
+        recipes = recipes.map(r => r.id === id ? item : r);
+        toast("레시피를 수정했어요");
+      }
+
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      closeOverlay(formOverlay);
+      renderGrid();
+      openDetail(id);
+    } catch (err) {
+      toast("저장 오류: " + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  document.getElementById("btn-save-recipe").addEventListener("click", handleSaveRecipe);
+  document.getElementById("recipe-form").addEventListener("submit", handleSaveRecipe);
+
+  // Converter
+  const convVal = document.getElementById("conv-val");
+  const convUnit = document.getElementById("conv-unit");
+  const convOut = document.getElementById("conv-out");
+
+  function updateConv() {
+    const v = parseFloat(convVal.value) || 0;
+    const u = convUnit.value;
+    let ml = v;
+    if (u === "tbsp") ml = v * 15;
+    if (u === "tsp") ml = v * 5;
+    if (u === "cup") ml = v * 200;
+    const round = n => Math.round(n * 100) / 100;
+    convOut.textContent = `${round(ml)}ml · ${round(ml / 15)}T · ${round(ml / 5)}t · ${round(ml / 200)}컵`;
+  }
+  convVal.addEventListener("input", updateConv);
+  convUnit.addEventListener("change", updateConv);
+  updateConv();
+
+  // Tabs & search
+  document.querySelectorAll("#cat-tabs .tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll("#cat-tabs .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderGrid();
+    });
+  });
+
+  searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value;
+    searchClear.classList.toggle("visible", searchQuery.length > 0);
+    renderGrid();
+  });
+
+  searchClear.addEventListener("click", () => {
+    searchInput.value = "";
+    searchQuery = "";
+    searchClear.classList.remove("visible");
+    renderGrid();
+    searchInput.focus();
+  });
+
+  // Close controls
+  document.getElementById("detail-close").addEventListener("click", () => closeOverlay(detailOverlay));
+  document.getElementById("form-close").addEventListener("click", () => closeOverlay(formOverlay));
+  document.getElementById("conv-close").addEventListener("click", () => closeOverlay(convOverlay));
+  document.getElementById("btn-open-conv").addEventListener("click", () => openOverlay(convOverlay));
+
+  [detailOverlay, formOverlay, convOverlay].forEach(ov => {
+    ov.addEventListener("click", (e) => {
+      if (e.target === ov) closeOverlay(ov);
+    });
+  });
+
+  // Initial render
+  renderGrid();
+  renderTimer();
+})();
+</script>
+</body>
+</html>
