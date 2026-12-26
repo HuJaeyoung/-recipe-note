@@ -890,6 +890,234 @@ button, input, textarea, select {
   z-index: 20;
 }
 .fab:active { transform: scale(0.96); }
+/* ================= v5: Folder -> Category -> Recipe ================= */
+.view[hidden], [hidden] { display: none !important; }
+
+.folder-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 2px 12px;
+}
+.section-title {
+  margin: 0;
+  font-family: "Do Hyeon", Pretendard, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.section-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); }
+
+.folder-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.1s ease;
+}
+.folder-add-btn:active { transform: scale(0.96); }
+.folder-add-btn .glyph { width: 18px; height: 18px; }
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 680px) {
+  .folder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.folder-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 16px 14px 16px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.folder-card:active { transform: scale(0.985); }
+.folder-card:hover { border-color: var(--accent); }
+
+.folder-ico {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.folder-ico .glyph { width: 26px; height: 26px; }
+
+.folder-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.folder-name {
+  font-family: "Do Hyeon", Pretendard, sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.folder-cats {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.folder-count {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.folder-count strong { font-size: 17px; font-weight: 700; color: var(--text); }
+.folder-chev { color: var(--text-muted); flex-shrink: 0; display: inline-flex; }
+.folder-chev .glyph { width: 18px; height: 18px; }
+
+/* Folder view header */
+.folder-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px 0 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.1s ease;
+}
+.back-btn:active { transform: scale(0.96); }
+.back-btn .glyph { width: 18px; height: 18px; }
+.folder-bar-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+.folder-bar-title .glyph { color: var(--accent); width: 22px; height: 22px; }
+.folder-bar-title h2 {
+  margin: 0;
+  font-family: "Do Hyeon", Pretendard, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.folder-bar-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.folder-bar-actions .icon-btn { width: 44px; padding: 0; }
+
+/* Category tabs: deletable active tab + add pill */
+.tab-wrap { display: inline-flex; align-items: stretch; flex-shrink: 0; }
+.tab-wrap.has-x .tab-btn {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  padding-right: 10px;
+}
+.tab-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 44px;
+  padding: 0 10px 0 2px;
+  border: 1px solid var(--text);
+  border-left: none;
+  border-radius: 0 999px 999px 0;
+  background: var(--text);
+  color: var(--surface);
+  cursor: pointer;
+}
+.tab-x .glyph { width: 15px; height: 15px; }
+.tab-x:active { transform: scale(0.96); }
+
+.tab-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  border: 1px dashed var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab-add .glyph { width: 16px; height: 16px; }
+.tab-add:active { transform: scale(0.96); }
+
+#folder-view .confirm-bar { margin-bottom: 12px; }
+
+.ticket-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.ticket-cat.folder-tag { background: var(--bg-subtle); color: var(--text-muted); }
+
+.form-hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.form-hint strong { color: var(--text); }
+
+@media (max-width: 420px) {
+  .brand-title { font-size: 24px; }
+  .folder-bar-title h2 { font-size: 21px; }
+  .folder-name { font-size: 19px; }
+}
+
 </style>
 </head>
 <body>
@@ -922,6 +1150,18 @@ button, input, textarea, select {
     <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M20 6 9 17l-5-5"/>
     </symbol>
+    <symbol id="glyph-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+    </symbol>
+    <symbol id="glyph-folder-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+    </symbol>
+    <symbol id="glyph-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+    </symbol>
+    <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -931,7 +1171,7 @@ button, input, textarea, select {
       <span class="brand-pic" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:#C43D29;color:#fff;width:44px;height:44px;flex-shrink:0;font-size:22px;">🍳</span>
       <div>
         <h1 class="brand-title">레시피·실습 노트</h1>
-        <p class="brand-sub">조리기능사 4종목 실기 102과제 · 계량·순서 체크·타이머·실습 메모</p>
+        <p class="brand-sub">폴더 · 카테고리로 정리하는 레시피와 실습 기록</p>
       </div>
     </div>
     <div class="header-actions">
@@ -944,28 +1184,86 @@ button, input, textarea, select {
 
 
 
-  <div class="tabs" role="tablist" id="cat-tabs">
-    <button class="tab-btn active" data-cat="전체" type="button">전체</button>
-    <button class="tab-btn" data-cat="한식" type="button">한식</button>
-    <button class="tab-btn" data-cat="양식" type="button">양식</button>
-    <button class="tab-btn" data-cat="중식" type="button">중식</button>
-    <button class="tab-btn" data-cat="일식" type="button">일식</button>
-  </div>
-
-  <div id="list-view">
+  <!-- HOME VIEW: folders -->
+  <div id="home-view" class="view">
     <div class="search-wrap">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-      <input class="search-input" id="search-input" type="search" placeholder="요리명이나 재료 검색 (예: 쇠고기, 시금치)">
+      <input class="search-input" id="home-search-input" type="search" placeholder="모든 폴더에서 레시피·재료 검색 (예: 소고기, 시금치)">
+      <button class="search-clear" id="home-search-clear" type="button" aria-label="검색어 지우기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+
+    <div id="home-main">
+      <div class="folder-top">
+        <div>
+          <h2 class="section-title">내 폴더</h2>
+          <p class="section-sub">폴더를 눌러 레시피를 보고, 카테고리로 나눠 보세요.</p>
+        </div>
+        <button class="folder-add-btn" id="btn-add-folder" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-folder-plus"></use></svg>
+          <span>폴더 추가</span>
+        </button>
+      </div>
+      <div class="folder-grid" id="folder-grid"></div>
+    </div>
+
+    <div id="home-search-results" hidden>
+      <p class="exam-note" id="home-search-summary"></p>
+      <div class="recipe-grid" id="home-result-grid"></div>
+    </div>
+  </div>
+
+  <!-- FOLDER VIEW: categories + recipes -->
+  <div id="folder-view" class="view" hidden>
+    <div class="folder-bar">
+      <button class="back-btn" id="btn-back" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-left"></use></svg>
+        <span>폴더 목록</span>
+      </button>
+      <div class="folder-bar-title">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-folder"></use></svg>
+        <h2 id="folder-title">조리기능사</h2>
+      </div>
+      <div class="folder-bar-actions" id="folder-bar-actions">
+        <button class="icon-btn" id="btn-edit-folder" type="button" aria-label="폴더 이름 변경">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+        </button>
+        <button class="icon-btn" id="btn-delete-folder" type="button" aria-label="폴더 삭제">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="confirm-bar" id="folder-delete-confirm">
+      <div id="folder-delete-msg" style="font-size:14px;font-weight:600;"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="btn-cancel-folder-delete" type="button">취소</button>
+        <button class="btn danger" id="btn-confirm-folder-delete" type="button">폴더 삭제</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" id="cat-tabs" aria-label="카테고리"></div>
+
+    <div class="confirm-bar" id="cat-delete-confirm">
+      <div id="cat-delete-msg" style="font-size:14px;font-weight:600;"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="btn-cancel-cat-delete" type="button">취소</button>
+        <button class="btn danger" id="btn-confirm-cat-delete" type="button">카테고리 삭제</button>
+      </div>
+    </div>
+
+    <div class="search-wrap" style="margin-top:14px;">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <input class="search-input" id="search-input" type="search" placeholder="요리명이나 재료 검색 (예: 소고기, 시금치)">
       <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
       </button>
     </div>
 
-    <p class="exam-note">기준: 2026년 Q-Net 조리기능사 공개과제(2025.12.24 공고, 2025년 대비 과제 변경 없음) · <strong>한식 33 · 양식 30 · 중식 20 · 일식 19 = 102과제</strong><br>재료량은 시험 1회분 참고량이에요. 실제 규격·지급재료는 Q-Net 공개과제 문제지로 꼭 확인하세요.</p>
+    <p class="exam-note" id="folder-note">기준: 2026년 Q-Net 조리기능사 공개과제(2025.12.24 공고, 2025년 대비 과제 변경 없음) · <strong>한식 33 · 양식 30 · 중식 20 · 일식 19 = 102과제</strong><br>재료량은 시험 1회분 참고량이에요. 실제 규격·지급재료는 Q-Net 공개과제 문제지로 꼭 확인하세요.</p>
 
     <div class="recipe-grid" id="recipe-grid"></div>
-
-
   </div>
 </div>
 
@@ -990,7 +1288,8 @@ button, input, textarea, select {
     </div>
     <div class="sheet-body">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:8px;">
+        <div class="detail-meta">
+          <span class="ticket-cat" id="detail-folder" style="background:var(--accent-soft);color:var(--accent);">조리기능사</span>
           <span class="ticket-cat" id="detail-cat">한식</span>
           <span class="ticket-time mono" id="detail-time"></span>
         </div>
@@ -1098,18 +1397,17 @@ button, input, textarea, select {
         </div>
         <div class="form-grid">
           <div class="field">
-            <label for="f-cat">분류</label>
-            <select id="f-cat">
-              <option value="한식">한식</option>
-              <option value="양식">양식</option>
-              <option value="중식">중식</option>
-              <option value="일식">일식</option>
-            </select>
+            <label for="f-folder">폴더</label>
+            <select id="f-folder"></select>
           </div>
           <div class="field">
-            <label for="f-time">소요 시간(분)</label>
-            <input id="f-time" type="number" min="0" max="600" placeholder="30">
+            <label for="f-cat">분류</label>
+            <select id="f-cat"></select>
           </div>
+        </div>
+        <div class="field">
+          <label for="f-time">소요 시간(분)</label>
+          <input id="f-time" type="number" min="0" max="600" placeholder="30">
         </div>
         <div class="field">
           <label for="f-desc">한 줄 설명</label>
@@ -1129,6 +1427,51 @@ button, input, textarea, select {
         </div>
         <button class="btn primary" id="btn-save-recipe" type="button">저장하기</button>
       </form>
+    </div>
+  </div>
+</div>
+
+<!-- Folder Add / Rename Sheet -->
+<div class="overlay" id="folder-overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 class="sheet-head-title" id="folder-form-title">새 폴더 추가</h2>
+      <button class="icon-btn" id="folder-form-close" type="button" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="fold-name">폴더 이름 *</label>
+        <input id="fold-name" type="text" placeholder="예: 자취 요리, 시험 대비">
+      </div>
+      <div class="field" id="fold-cats-field">
+        <label for="fold-cats">카테고리 (선택 · 쉼표로 구분)</label>
+        <input id="fold-cats" type="text" placeholder="예: 기본, 반찬, 국">
+        <p class="form-hint">비워 두어도 괜찮아요. 폴더 안에서 <strong>+ 카테고리</strong>로 언제든 더할 수 있고, ‘전체’ 탭은 자동으로 생겨요.</p>
+      </div>
+      <p class="form-hint" id="fold-edit-hint" hidden>카테고리는 폴더에 들어간 뒤 탭 끝의 <strong>+ 카테고리</strong>로 추가하고, 선택한 탭의 ×로 지울 수 있어요.</p>
+      <button class="btn primary" id="btn-save-folder" type="button">폴더 만들기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Category Add Sheet -->
+<div class="overlay" id="cat-overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 class="sheet-head-title">카테고리 추가</h2>
+      <button class="icon-btn" id="cat-form-close" type="button" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <p class="form-hint" id="cat-form-foldername"></p>
+      <div class="field">
+        <label for="new-cat-name">카테고리 이름 *</label>
+        <input id="new-cat-name" type="text" placeholder="예: 면요리, 디저트 (쉼표로 여러 개도 가능)">
+      </div>
+      <button class="btn primary" id="btn-save-cat" type="button">추가하기</button>
     </div>
   </div>
 </div>
@@ -1193,6 +1536,7 @@ button, input, textarea, select {
     "id": "kr_bibimbap",
     "title": "비빔밥",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 50,
     "desc": "채소·소고기·지단 0.3×0.3×5cm, 청포묵 0.5×0.5×5cm로 썰어 색 맞춰 돌려 담고 약고추장을 얹는 대표 과제",
     "ingredients": [
@@ -1231,6 +1575,7 @@ button, input, textarea, select {
     "id": "kr_kongnamulbap",
     "title": "콩나물밥",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "콩나물을 쌀 위에 얹어 밥을 짓고 송송 썬 콩나물과 간장양념장을 곁들이는 냄비밥",
     "ingredients": [
@@ -1260,6 +1605,7 @@ button, input, textarea, select {
     "id": "kr_janggukjuk",
     "title": "장국죽",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "불린 쌀에 소고기·표고를 볶아 넣고 간장 간으로 끓이는 부드러운 장국죽(표고 3cm 채)",
     "ingredients": [
@@ -1288,6 +1634,7 @@ button, input, textarea, select {
     "id": "kr_wanjatang",
     "title": "완자탕",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "지름 3cm 완자 6개를 맑은 국물(200mL 이상)에 띄우고 황·백지단 마름모 고명을 얹는 탕",
     "ingredients": [
@@ -1319,6 +1666,7 @@ button, input, textarea, select {
     "id": "kr_saengseon_jjigae",
     "title": "생선찌개",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "생선 4~5cm 토막과 무·두부 2.5×3.5×0.8cm를 고추장·된장 간으로 얼큰하게 끓이는 찌개",
     "ingredients": [
@@ -1349,6 +1697,7 @@ button, input, textarea, select {
     "id": "kr_dubu_jeotguk_jjigae",
     "title": "두부젓국찌개",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "멸치액젓(젓국)으로 간한 얼큰한 국물에 두부 2×3×1cm를 넣고 국물 200mL 이상 담는 찌개",
     "ingredients": [
@@ -1376,6 +1725,7 @@ button, input, textarea, select {
     "id": "kr_jeyuk_gui",
     "title": "제육구이",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "돼지고기 0.4×4×5cm를 고추장 양념에 재워 석쇠에 구워 전량 제출하는 구이",
     "ingredients": [
@@ -1405,6 +1755,7 @@ button, input, textarea, select {
     "id": "kr_neobiani",
     "title": "너비아니구이",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "소고기 0.5×4×5cm 6쪽을 잔칼질해 양념에 재워 석쇠에 굽고 잣가루를 얹는 구이",
     "ingredients": [
@@ -1432,6 +1783,7 @@ button, input, textarea, select {
     "id": "kr_deodeok_gui",
     "title": "더덕구이",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "더덕을 밀대로 밀어 고추장 양념에 재워 석쇠에 구워 전량 내는 향긋한 구이",
     "ingredients": [
@@ -1460,6 +1812,7 @@ button, input, textarea, select {
     "id": "kr_saengseon_yangnyeom_gui",
     "title": "생선양념구이",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "머리와 꼬리를 포함한 생선 한 마리에 양념장을 발라 석쇠에 통째로 굽는 구이",
     "ingredients": [
@@ -1488,6 +1841,7 @@ button, input, textarea, select {
     "id": "kr_bugeo_gui",
     "title": "북어구이",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "불린 북어를 길이 5cm 3개로 썰어 양념해 석쇠에 굽고 잣가루를 얹는 구이",
     "ingredients": [
@@ -1511,6 +1865,7 @@ button, input, textarea, select {
     "id": "kr_seopsanjeok",
     "title": "섭산적",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "소고기·두부 반죽을 0.7×2×2cm로 9개 이상 빚어 석쇠에 굽고 잣가루를 얹는 산적",
     "ingredients": [
@@ -1540,6 +1895,7 @@ button, input, textarea, select {
     "id": "kr_hwayangjeok",
     "title": "화양적",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 35,
     "desc": "소고기·표고·도라지·당근 등을 0.6×6×6cm로 썰어 꼬치에 꿰고 노른자 지단을 양 끝에 끼우는 적",
     "ingredients": [
@@ -1571,6 +1927,7 @@ button, input, textarea, select {
     "id": "kr_jijim_nureumjeok",
     "title": "지짐누름적",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 35,
     "desc": "각 재료를 0.6×1×6cm로 썰어 꼬챙이에 꿰고 달걀물을 입혀 팬에 지지는 누름적 2개",
     "ingredients": [
@@ -1601,6 +1958,7 @@ button, input, textarea, select {
     "id": "kr_kkotgochu_jeon",
     "title": "풋고추전",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "길이 5cm 풋고추에 소고기소를 채워 달걀물 입혀 8개를 지지는 전",
     "ingredients": [
@@ -1630,6 +1988,7 @@ button, input, textarea, select {
     "id": "kr_pyogo_jeon",
     "title": "표고전",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "표고버섯에 소고기소를 얹어 밀가루·달걀물 입혀 5개를 지지는 전",
     "ingredients": [
@@ -1658,6 +2017,7 @@ button, input, textarea, select {
     "id": "kr_saengseon_jeon",
     "title": "생선전",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "생선살 0.5×5×4cm 8개를 밀가루·달걀물(흰자+노른자 섞어) 입혀 지지는 전",
     "ingredients": [
@@ -1682,6 +2042,7 @@ button, input, textarea, select {
     "id": "kr_yugwonjeon",
     "title": "육원전",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "소고기·두부 반죽을 지름 4cm, 두께 0.7cm로 6개 빚어 달걀물(흰자+노른자) 입혀 지지는 전",
     "ingredients": [
@@ -1710,6 +2071,7 @@ button, input, textarea, select {
     "id": "kr_dubu_jorim",
     "title": "두부조림",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "두부 0.8×3×4.5cm 8쪽을 지져 간장 양념에 조리고 파채·실고추 고명을 얹는 조림",
     "ingredients": [
@@ -1739,6 +2101,7 @@ button, input, textarea, select {
     "id": "kr_honghap_cho",
     "title": "홍합초",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "홍합을 전량 사용해 파 2cm와 함께 간장·식초 양념에 볶아 잣가루를 얹는 초무침",
     "ingredients": [
@@ -1767,6 +2130,7 @@ button, input, textarea, select {
     "id": "kr_gyeojachae",
     "title": "겨자채",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 35,
     "desc": "숙성 겨자소스로 오이·배·편육·황백지단을 0.3×1×4cm로 썰어 무치고 통잣을 얹는 채소 무침",
     "ingredients": [
@@ -1795,6 +2159,7 @@ button, input, textarea, select {
     "id": "kr_doraji_saengchae",
     "title": "도라지생채",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 15,
     "desc": "도라지 0.3×0.3×6cm를 소금물에 담가 쓴맛을 빼고 매콤새콤하게 무치는 생채",
     "ingredients": [
@@ -1819,6 +2184,7 @@ button, input, textarea, select {
     "id": "kr_mu_saengchae",
     "title": "무생채",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 15,
     "desc": "무 0.2×0.2×6cm를 고춧가루로 붉게 버무려 새콤달콤하게 무치고 70g 이상 내는 생채",
     "ingredients": [
@@ -1845,6 +2211,7 @@ button, input, textarea, select {
     "id": "kr_deodeok_saengchae",
     "title": "더덕생채",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "더덕을 5cm 길이로 썰어 쓴맛을 빼고 고춧가루 양념으로 무쳐 전량 내는 생채",
     "ingredients": [
@@ -1871,6 +2238,7 @@ button, input, textarea, select {
     "id": "kr_yukhoe",
     "title": "육회",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "소고기 0.3×0.3×6cm, 배 0.3×0.3×5cm로 썰어 양념하고 노른자·잣가루를 얹어 전량 내는 생육",
     "ingredients": [
@@ -1898,6 +2266,7 @@ button, input, textarea, select {
     "id": "kr_minari_ganghoe",
     "title": "미나리강회",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 35,
     "desc": "데친 미나리로 오이·편육·지단을 묶어 폭 1.5cm, 길이 5cm 8개를 만들고 초고추장을 곁들이는 강회",
     "ingredients": [
@@ -1925,6 +2294,7 @@ button, input, textarea, select {
     "id": "kr_tangpyeongchae",
     "title": "탕평채",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 35,
     "desc": "청포묵 0.4×0.4×6cm에 소고기·숙주·미나리를 4~5cm로 썰어 무치고 황백지단·김 고명을 얹는 채",
     "ingredients": [
@@ -1955,6 +2325,7 @@ button, input, textarea, select {
     "id": "kr_japchae",
     "title": "잡채",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 35,
     "desc": "채소·소고기 0.3×0.3×6cm, 지단 0.2×0.2×4cm로 당면과 볶아 황백지단 고명을 올리는 잡채",
     "ingredients": [
@@ -1989,6 +2360,7 @@ button, input, textarea, select {
     "id": "kr_chiljeolpan",
     "title": "칠절판",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 40,
     "desc": "지름 8cm 밀전병 6개에 0.2×0.2×5cm 채 7가지를 색 맞춰 담고 겨자장을 곁들이는 연회 음식",
     "ingredients": [
@@ -2022,6 +2394,7 @@ button, input, textarea, select {
     "id": "kr_ojingeo_bokkeum",
     "title": "오징어볶음",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "오징어 4×1.5cm, 양파 폭 1cm로 썰어 고추장 양념에 센 불로 볶아 내는 볶음",
     "ingredients": [
@@ -2051,6 +2424,7 @@ button, input, textarea, select {
     "id": "kr_jaeryo_seolgi",
     "title": "재료썰기",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "무·오이는 0.2×0.2×5cm 채, 당근은 골패썰기 0.2×1.5×5cm, 달걀지단은 마름모(한 면 1.5cm) 각 10개",
     "ingredients": [
@@ -2074,6 +2448,7 @@ button, input, textarea, select {
     "id": "kr_baechu_kimchi",
     "title": "배추김치",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 35,
     "desc": "절인 배추에 무 0.3×0.3×5cm 채와 4cm 잎채소 양념을 버무려 골고루 버무려 넣는 김치",
     "ingredients": [
@@ -2103,6 +2478,7 @@ button, input, textarea, select {
     "id": "kr_oi_sobagi",
     "title": "오이소박이",
     "cat": "한식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "오이를 6cm 3토막으로 썰어 십자 칼집을 내고 부추 1cm 소를 채워 넣는 김치",
     "ingredients": [
@@ -2129,6 +2505,7 @@ button, input, textarea, select {
     "id": "we_shrimp_canape",
     "title": "쉬림프 카나페",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "식빵을 지름 4cm 원형으로 잘라 구워 소스와 새우를 올려 4개를 내는 카나페",
     "ingredients": [
@@ -2155,6 +2532,7 @@ button, input, textarea, select {
     "id": "we_spanish_omelet",
     "title": "스페니쉬 오믈렛",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "양파·피망·토마토·버섯 등 소 재료 0.5cm를 볶아 달걀에 넣고 타원형으로 접는 오믈렛",
     "ingredients": [
@@ -2182,6 +2560,7 @@ button, input, textarea, select {
     "id": "we_cheese_omelet",
     "title": "치즈 오믈렛",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "치즈 0.5cm를 채워 달걀을 타원형으로 접어 내는 20분 단시간 오믈렛",
     "ingredients": [
@@ -2205,6 +2584,7 @@ button, input, textarea, select {
     "id": "we_waldorf_salad",
     "title": "월도프 샐러드",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "사과·셀러리·호두 1cm를 마요네즈 드레싱으로 버무려 내는 소박한 샐러드",
     "ingredients": [
@@ -2230,6 +2610,7 @@ button, input, textarea, select {
     "id": "we_potato_salad",
     "title": "포테이토 샐러드",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "감자를 1cm 정육면체로 삶아 채소·달걀과 마요네즈 드레싱으로 버무리는 샐러드",
     "ingredients": [
@@ -2257,6 +2638,7 @@ button, input, textarea, select {
     "id": "we_blt_sandwich",
     "title": "BLT 샌드위치",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "베이컨·양상추·토마토 0.5cm를 식빵에 켜켜이 쌓아 4조각으로 잘라 전량 내는 샌드위치",
     "ingredients": [
@@ -2282,6 +2664,7 @@ button, input, textarea, select {
     "id": "we_hamburger_sandwich",
     "title": "햄버거 샌드위치",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "두께 1cm 패티와 0.5cm 토마토·양파를 식빵 사이에 겹쳐 반으로 자르는 샌드위치",
     "ingredients": [
@@ -2311,6 +2694,7 @@ button, input, textarea, select {
     "id": "we_brown_stock",
     "title": "브라운 스톡",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "소뼈와 채소를 갈색 나게 구워 물을 붓고 우려내 거품을 걷어 200mL 이상 내는 기본 육수",
     "ingredients": [
@@ -2338,6 +2722,7 @@ button, input, textarea, select {
     "id": "we_italian_meat_sauce",
     "title": "이탈리안 미트 소스",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "다진 고기와 소프리토 채소를 볶아 토마토소스로 졸여 150mL 이상 내는 미트소스",
     "ingredients": [
@@ -2368,6 +2753,7 @@ button, input, textarea, select {
     "id": "we_hollandaise_sauce",
     "title": "홀렌다이즈 소스",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "노른자에 녹인 버터를 조금씩 넣어 유화시키고 레몬즙으로 간해 100mL 이상 내는 소스",
     "ingredients": [
@@ -2392,6 +2778,7 @@ button, input, textarea, select {
     "id": "we_brown_gravy_sauce",
     "title": "브라운 그래비 소스",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "버터와 밀가루로 루를 만들어 브라운 스톡으로 풀고 졸여 200mL 이상 내는 그래비 소스",
     "ingredients": [
@@ -2418,6 +2805,7 @@ button, input, textarea, select {
     "id": "we_tartar_sauce",
     "title": "타르타르 소스",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "삶은 달걀·피클·양파·케이퍼를 0.2cm로 다져 마요네즈에 섞어 100mL 이상 내는 소스",
     "ingredients": [
@@ -2444,6 +2832,7 @@ button, input, textarea, select {
     "id": "we_thousand_island_dressing",
     "title": "사우전 아일랜드 드레싱",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "마요네즈와 케첩에 달걀·피클·피망을 0.2cm로 다져 섞어 100mL 이상 내는 드레싱",
     "ingredients": [
@@ -2470,6 +2859,7 @@ button, input, textarea, select {
     "id": "we_chicken_a_la_king",
     "title": "치킨 알라킹",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "닭고기·채소·버섯을 1.8×1.8cm로 썰어 버터에 볶고 크림소스로 버무리는 요리",
     "ingredients": [
@@ -2497,6 +2887,7 @@ button, input, textarea, select {
     "id": "we_chicken_cutlet",
     "title": "치킨 커틀렛",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "닭고기를 펴서 두께를 맞추고 밀가루·달걀·빵가루 옷을 입혀 튀겨 완성 두께 1cm로 내는 커틀렛",
     "ingredients": [
@@ -2523,6 +2914,7 @@ button, input, textarea, select {
     "id": "we_beef_stew",
     "title": "비프 스튜",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 40,
     "desc": "소고기와 채소를 1.8cm 정육면체로 썰어 갈색 나게 굽고 스톡에 부드러워질 때까지 졸이는 스튜",
     "ingredients": [
@@ -2554,6 +2946,7 @@ button, input, textarea, select {
     "id": "we_salisbury_steak",
     "title": "살리스버리 스테이크",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 40,
     "desc": "다진 고기에 빵가루·달걀·양파를 넣어 타원형 패티로 빚어 굽고 브라운소스를 곁들이는 스테이크",
     "ingredients": [
@@ -2583,6 +2976,7 @@ button, input, textarea, select {
     "id": "we_sirloin_steak",
     "title": "서로인 스테이크",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "등심을 소금·후추로 밑간해 겉을 시어링하고 미디움으로 구워 레스팅 후 내는 스테이크",
     "ingredients": [
@@ -2607,6 +3001,7 @@ button, input, textarea, select {
     "id": "we_bbq_pork_chop",
     "title": "바베큐 폭찹",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 40,
     "desc": "두께 1cm 폭찹을 구워 바비큐소스를 발라가며 굽고 소스를 곁들이는 요리",
     "ingredients": [
@@ -2635,6 +3030,7 @@ button, input, textarea, select {
     "id": "we_beef_consomme",
     "title": "비프 콘소메",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 40,
     "desc": "달걀흰자·다진 고기 클라리파잉으로 브라운 스톡을 맑게 정제해 양파 0.8~1cm 원형과 함께 200mL 이상 내는 맑은 수프",
     "ingredients": [
@@ -2663,6 +3059,7 @@ button, input, textarea, select {
     "id": "we_minestrone_soup",
     "title": "미네스트로니 수프",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "채소 사방 1.2cm·두께 0.2cm와 마카로니를 토마토 스톡에 끓여 200mL 이상 내는 수프",
     "ingredients": [
@@ -2692,6 +3089,7 @@ button, input, textarea, select {
     "id": "we_fish_chowder_soup",
     "title": "피시차우더 수프",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "채소 0.7×0.7×0.1cm, 생선 1×1×1cm를 루로 걸쭉하게 끓여 200mL 이상 내는 수프",
     "ingredients": [
@@ -2722,6 +3120,7 @@ button, input, textarea, select {
     "id": "we_french_fried_shrimp",
     "title": "프렌치 프라이드 쉬림프",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "새우를 펴서 밀가루·달걀·빵가루 옷을 입혀 튀겨 4개를 내는 튀김 요리",
     "ingredients": [
@@ -2748,6 +3147,7 @@ button, input, textarea, select {
     "id": "we_french_onion_soup",
     "title": "프렌치 어니언 수프",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "양파 5cm 길이를 갈색 나게 볶아 브라운 스톡으로 끓여 200mL 이상 내는 수프",
     "ingredients": [
@@ -2773,6 +3173,7 @@ button, input, textarea, select {
     "id": "we_potato_cream_soup",
     "title": "포테이토 크림수프",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "감자·양파를 볶아 우유·스톡으로 끓여 곱게 걸러 크루톤(사방 0.8~1cm)과 함께 200mL 이상 내는 수프",
     "ingredients": [
@@ -2802,6 +3203,7 @@ button, input, textarea, select {
     "id": "we_tuna_tartare",
     "title": "참치 타르타르와 채소 비네그레트",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "참치 3~4mm와 채소 2mm 주사위를 버무려 퀜넬 형태 3개로 빚고 샐러드부케와 채소 비네그레트를 곁들이는 전채",
     "ingredients": [
@@ -2829,6 +3231,7 @@ button, input, textarea, select {
     "id": "we_seafood_salad",
     "title": "해산물 샐러드",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "새우·오징어 등 해산물을 데쳐 채소와 드레싱으로 버무려 담는 샐러드",
     "ingredients": [
@@ -2856,6 +3259,7 @@ button, input, textarea, select {
     "id": "we_spaghetti_carbonara",
     "title": "스파게티 카르보나라",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "베이컨 1cm와 알덴테 스파게티를 달걀노른자·치즈 소스와 불을 끄고 빠르게 버무리는 파스타",
     "ingredients": [
@@ -2882,6 +3286,7 @@ button, input, textarea, select {
     "id": "we_seafood_spaghetti",
     "title": "토마토소스 해산물 스파게티",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 35,
     "desc": "오징어 0.8×5cm, 새우 등 해산물과 토마토소스를 스파게티에 버무리는 파스타",
     "ingredients": [
@@ -2911,6 +3316,7 @@ button, input, textarea, select {
     "id": "we_caesar_salad",
     "title": "시저 샐러드",
     "cat": "양식",
+    "folderId": "f_license",
     "time": 35,
     "desc": "마요네즈와 시저드레싱을 각각 100g 이상 만들고 크루톤 1cm·베이컨 0.5cm와 로메인을 버무려 각각 따로 담는 샐러드",
     "ingredients": [
@@ -2942,6 +3348,7 @@ button, input, textarea, select {
     "id": "cn_ojingeo_naengchae",
     "title": "오징어 냉채",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "오징어 몸살에 종횡 칼집을 내 3~4cm로 썰어 데치고 오이 얇은 3cm 편과 숙성 겨자소스로 무치는 냉채",
     "ingredients": [
@@ -2970,6 +3377,7 @@ button, input, textarea, select {
     "id": "cn_haepari_naengchae",
     "title": "해파리 냉채",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "염장 해파리를 불려 염분을 빼고 오이 0.2×6cm 어슷채와 숙성 겨자소스로 버무리는 냉채",
     "ingredients": [
@@ -2996,6 +3404,7 @@ button, input, textarea, select {
     "id": "cn_tangsuyuk",
     "title": "탕수육",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "돼지고기 4cm·두께 1cm 긴 사각형을 앙금녹말 옷 입혀 두 번 튀기고 새콤달콤한 소스와 채소를 곁들이는 요리",
     "ingredients": [
@@ -3029,6 +3438,7 @@ button, input, textarea, select {
     "id": "cn_kanpungi",
     "title": "깐풍기",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "뼈를 발라 사방 3cm로 썬 닭을 튀김옷 입혀 튀기고 매콤새콤 소스와 0.5cm 채소로 버무리는 요리",
     "ingredients": [
@@ -3064,6 +3474,7 @@ button, input, textarea, select {
     "id": "cn_tangsusaengseonsal",
     "title": "탕수생선살",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "생선살 1cm×4cm를 튀김옷 입혀 바삭하게 튀기고 탕수 소스와 채소를 곁들이는 요리",
     "ingredients": [
@@ -3096,6 +3507,7 @@ button, input, textarea, select {
     "id": "cn_nanjawanseu",
     "title": "난자완스",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "고기 완자를 지름 4cm로 둥글납작하게 빚어 튀기고 채소 4cm 편(대파 3cm)과 새콤달콤한 소스로 조리는 요리",
     "ingredients": [
@@ -3127,6 +3539,7 @@ button, input, textarea, select {
     "id": "cn_hongshaodoufu",
     "title": "홍쇼두부",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "두부를 가로·세로 5cm, 두께 1cm 삼각형으로 썰어 노릇하게 지지고 간장 양념에 속까지 배게 조리는 요리",
     "ingredients": [
@@ -3159,6 +3572,7 @@ button, input, textarea, select {
     "id": "cn_mapadoufu",
     "title": "마파두부",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "두부 1.5cm 주사위와 다진 고기, 홍고추 0.5×0.5cm를 직접 만든 고추기름에 볶고 전분으로 걸쭉하게 만드는 두부 요리",
     "ingredients": [
@@ -3191,6 +3605,7 @@ button, input, textarea, select {
     "id": "cn_saewukecheop",
     "title": "새우 케첩 볶음",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "새우를 볶아 케첩 소스에 버무리고 당근·양파 1cm 사각을 곁들이는 새콤달콤 볶음",
     "ingredients": [
@@ -3220,6 +3635,7 @@ button, input, textarea, select {
     "id": "cn_yangjangpijabchae",
     "title": "양장피 잡채",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 35,
     "desc": "양장피 4cm와 고기·채소 5cm 채를 겨자소스와 버무려 내는 냉채 잡채",
     "ingredients": [
@@ -3251,6 +3667,7 @@ button, input, textarea, select {
     "id": "cn_gochujabchae",
     "title": "고추잡채",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "피망과 고기를 5cm 채로 썰어 고기 밑간 후 빠르게 볶아 내는 잡채",
     "ingredients": [
@@ -3279,6 +3696,7 @@ button, input, textarea, select {
     "id": "cn_chaesobokkeum",
     "title": "채소 볶음",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "모든 채소를 길이 4cm 편으로 썰어 센 불에 아삭하게 볶아 내는 볶음",
     "ingredients": [
@@ -3309,6 +3727,7 @@ button, input, textarea, select {
     "id": "cn_lajoji",
     "title": "라조기",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "닭 5cm×1cm와 채소 5cm×2cm를 고추기름에 볶아 매콤새콤하게 버무리는 닭 요리",
     "ingredients": [
@@ -3341,6 +3760,7 @@ button, input, textarea, select {
     "id": "cn_buchujabchae",
     "title": "부추 잡채",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "부추 6cm, 고기 0.3×6cm로 썰어 고기를 볶고 부추는 마지막에 짧게 볶아 내는 잡채",
     "ingredients": [
@@ -3369,6 +3789,7 @@ button, input, textarea, select {
     "id": "cn_gyeongjangyuksa",
     "title": "경장육사",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "돼지고기 5cm 얇은 채를 튀겨 기름에 볶은 춘장과 대파 5cm 어슷채로 버무리는 요리",
     "ingredients": [
@@ -3397,6 +3818,7 @@ button, input, textarea, select {
     "id": "cn_unijajangmyeon",
     "title": "유니 짜장면",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "양파·호박 0.5×0.5cm와 고기를 기름에 볶은 춘장에 볶아 중식면 150g에 얹는 짜장면",
     "ingredients": [
@@ -3427,6 +3849,7 @@ button, input, textarea, select {
     "id": "cn_ulmyeon",
     "title": "울면",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "오징어·대파·양파·당근·배추잎 6cm 채와 중식면을 걸쭉한 국물에 끓여 내는 면 요리",
     "ingredients": [
@@ -3460,6 +3883,7 @@ button, input, textarea, select {
     "id": "cn_saewubokkeumbap",
     "title": "새우 볶음밥",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "30분 불린 쌀 150g로 밥을 지어 새우, 채소 0.5cm 주사위, 달걀과 함께 고슬하게 볶아 전량 내는 볶음밥",
     "ingredients": [
@@ -3488,6 +3912,7 @@ button, input, textarea, select {
     "id": "cn_paseu_oksusu",
     "title": "빠스 옥수수",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "옥수수를 반죽해 지름 3cm 공 모양 6개로 빚어 튀기고 설탕 시럽을 입히는 후식",
     "ingredients": [
@@ -3513,6 +3938,7 @@ button, input, textarea, select {
     "id": "cn_paseu_goguma",
     "title": "빠스 고구마",
     "cat": "중식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "고구마를 길게 4등분 후 4cm 길이 다각형으로 돌려썰어 튀기고 설탕 시럽을 입히는 후식",
     "ingredients": [
@@ -3536,6 +3962,7 @@ button, input, textarea, select {
     "id": "jp_gapojingeo_myeongnan",
     "title": "갑오징어 명란 무침",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "갑오징어를 0.3×0.3×5cm로 채 썰어 살짝 데치고 명란과 버무리는 무침",
     "ingredients": [
@@ -3562,6 +3989,7 @@ button, input, textarea, select {
     "id": "jp_domi_meorigu",
     "title": "도미머리맑은국",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "도미 머리만 반으로 갈라 50~60g을 써서 비린내를 제거하고 맑은 다시마 육수에 끓이는 국 (살 사용 시 실격)",
     "ingredients": [
@@ -3587,6 +4015,7 @@ button, input, textarea, select {
     "id": "jp_daehap_maeguk",
     "title": "대합맑은국",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "대합을 해감해 다시마 육수에 입이 벌어질 때까지만 끓여 맑게 내는 조개국",
     "ingredients": [
@@ -3612,6 +4041,7 @@ button, input, textarea, select {
     "id": "jp_doenjangguk",
     "title": "된장국",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "다시마 육수에 된장을 풀고 두부 1cm 큐브를 넣어 향을 살려 끓이는 국",
     "ingredients": [
@@ -3636,6 +4066,7 @@ button, input, textarea, select {
     "id": "jp_domi_jorim",
     "title": "도미조림",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "도미 5~6cm 토막을 간장·술·설탕 조림장에 국물을 끼얹어가며 윤기 나게 조리는 요리",
     "ingredients": [
@@ -3662,6 +4093,7 @@ button, input, textarea, select {
     "id": "jp_muneo_chohoe",
     "title": "문어초회",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "문어·미역 4~5cm와 오이 0.1~0.2cm 두께를 초(식초·설탕·소금)로 버무리는 초회",
     "ingredients": [
@@ -3687,6 +4119,7 @@ button, input, textarea, select {
     "id": "jp_haesam_chohoe",
     "title": "해삼초회",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "해삼을 손질해 얇게 썰고 미역 4~5cm, 오이 0.1~0.2cm와 초로 버무리는 초회",
     "ingredients": [
@@ -3712,6 +4145,7 @@ button, input, textarea, select {
     "id": "jp_sogogi_deopbap",
     "title": "소고기덮밥",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "소고기와 양파를 다시마 육수 간장 소스에 끓이고 반숙 달걀을 덮어 밥 위에 올리는 덮밥",
     "ingredients": [
@@ -3740,6 +4174,7 @@ button, input, textarea, select {
     "id": "jp_yakiudon",
     "title": "우동볶음(야키우동)",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "오징어 1×4cm와 채소 4cm를 우동면과 함께 간장 간으로 볶아내는 볶음 우동",
     "ingredients": [
@@ -3770,6 +4205,7 @@ button, input, textarea, select {
     "id": "jp_zarusoba",
     "title": "메밀국수(자루소바)",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "메밀면을 김발 위에 올려 담고 소바다시와 양념(야꾸미)을 각각 따로 내는 냉 메밀국수",
     "ingredients": [
@@ -3797,6 +4233,7 @@ button, input, textarea, select {
     "id": "jp_samchi_sogeumgui",
     "title": "삼치소금구이",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "삼치를 세장뜨기해 소금을 뿌려 10~20분 두었다가 씻어 쇠꼬챙이에 끼워 굽는 길이 10cm 2조각 구이",
     "ingredients": [
@@ -3820,6 +4257,7 @@ button, input, textarea, select {
     "id": "jp_sogogi_ganjanggui",
     "title": "소고기간장구이",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "소고기를 두께 1.5cm, 길이 3cm로 썰어 프라이팬에 구운 뒤 양념간장(다래)을 발라 완성하는 구이",
     "ingredients": [
@@ -3846,6 +4284,7 @@ button, input, textarea, select {
     "id": "jp_jeonbok_beoteogui",
     "title": "전복버터구이",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "전복을 한입 크기로 썰어 버터에 구우며 간장으로 간하는 구이",
     "ingredients": [
@@ -3869,6 +4308,7 @@ button, input, textarea, select {
     "id": "jp_dalgyal_mari",
     "title": "달걀말이",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "젓가락으로 달걀을 말고 김발로 사각 모양을 잡아 8cm×2.5cm×1cm 8개로 써는 달걀말이(주걱·손 사용 시 감점)",
     "ingredients": [
@@ -3892,6 +4332,7 @@ button, input, textarea, select {
     "id": "jp_domi_suljjim",
     "title": "도미술찜",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "도미살 5~6cm를 술과 간장 국물에 쪄내는 술찜",
     "ingredients": [
@@ -3918,6 +4359,7 @@ button, input, textarea, select {
     "id": "jp_dalgyal_jjim",
     "title": "달걀찜",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 30,
     "desc": "닭고기와 재료를 1cm로 썰어 다시마 육수 달걀물에 넣고 약불로 몽글하게 쪄내는 달걀찜",
     "ingredients": [
@@ -3944,6 +4386,7 @@ button, input, textarea, select {
     "id": "jp_saengseon_chobap",
     "title": "생선초밥",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 40,
     "desc": "배합초 밥에 생선 6종류를 올려 초밥 6종류 8개를 만드는 초밥",
     "ingredients": [
@@ -3970,6 +4413,7 @@ button, input, textarea, select {
     "id": "jp_chamchi_gimchobap",
     "title": "참치김초밥",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 20,
     "desc": "김 위에 초밥 밥과 참치를 올려 말고 2줄을 일정한 크기 12개로 써는 김초밥",
     "ingredients": [
@@ -3995,6 +4439,7 @@ button, input, textarea, select {
     "id": "jp_gimchobap",
     "title": "김초밥",
     "cat": "일식",
+    "folderId": "f_license",
     "time": 25,
     "desc": "배합초 밥에 오이·단무지·지단·시금치 등을 넣어 김발로 말고 일정한 두께와 크기로 8등분하는 김초밥",
     "ingredients": [
@@ -4139,13 +4584,140 @@ button, input, textarea, select {
     store.setItem(KEY_STAT_PREFIX + id, JSON.stringify(stat));
   }
 
+  // ---------- v5: Folder → Category → Recipe ----------
+  const KEY_FOLDERS = "recipe-empty:folders";
+  const KEY_FOLDER_MIG = "recipe-empty:folder-v1";
+  const DEFAULT_FOLDER_ID = "f_license";
+  const ALL_TAB = "전체";
+  const DEFAULT_FOLDERS = [
+    { id: DEFAULT_FOLDER_ID, name: "조리기능사", categories: ["한식", "양식", "중식", "일식"] }
+  ];
+
+  function defaultFolders() {
+    return DEFAULT_FOLDERS.map(f => ({ id: f.id, name: f.name, categories: f.categories.slice() }));
+  }
+
+  function sanitizeFolders(arr) {
+    const out = [];
+    const seen = new Set();
+    for (const f of Array.isArray(arr) ? arr : []) {
+      if (!f || typeof f !== "object") continue;
+      const id = String(f.id || "").trim();
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      const name = String(f.name || "").trim() || "이름 없는 폴더";
+      const cats = [];
+      const cseen = new Set();
+      for (const c of Array.isArray(f.categories) ? f.categories : []) {
+        const t = String(c || "").trim();
+        if (!t || t === ALL_TAB || cseen.has(t)) continue;
+        cseen.add(t);
+        cats.push(t);
+      }
+      out.push({ id: id, name: name, categories: cats });
+    }
+    return out;
+  }
+
+  function splitNames(str) {
+    const out = [];
+    const seen = new Set();
+    for (const part of String(str || "").split(/[,\n]/)) {
+      const t = part.trim();
+      if (!t || t === ALL_TAB || seen.has(t)) continue;
+      seen.add(t);
+      out.push(t);
+    }
+    return out;
+  }
+
   // State
   let recipes = loadRecipes();
-  let activeCat = "전체";
+  let folders = [];
+  let view = "home";            // "home" | "folder"
+  let openFolderId = null;
+  let activeCat = ALL_TAB;
+  let homeQuery = "";
   let searchQuery = "";
   let currentId = null;
   let editingId = null;
+  let editingFolderId = null;
+  let pendingDeleteCat = null;
   let currentScale = 1;
+
+  // Load folders (or initialize the default folder) before migrating recipes.
+  const _foldersNeedSave = (function () {
+    const raw = store.getItem(KEY_FOLDERS);
+    const parsed = raw === null ? null : sanitizeFolders(safeParse(raw, null));
+    let dirty = false;
+    if (parsed && parsed.length > 0) {
+      folders = parsed;
+    } else {
+      folders = defaultFolders();
+      dirty = true;
+    }
+    if (!folders.some(f => f.id === DEFAULT_FOLDER_ID)) {
+      folders.unshift(defaultFolders()[0]);
+      dirty = true;
+    }
+    return dirty;
+  })();
+
+  function folderById(id) {
+    for (const f of folders) if (f.id === id) return f;
+    return null;
+  }
+
+  function saveFolders() {
+    store.setItem(KEY_FOLDERS, JSON.stringify(folders.map(f => ({ id: f.id, name: f.name, categories: f.categories.slice() }))));
+  }
+
+  function isProtectedFolder(id) {
+    return id === DEFAULT_FOLDER_ID;
+  }
+
+  function isProtectedCategory(folderId, cat) {
+    if (folderId !== DEFAULT_FOLDER_ID) return false;
+    return DEFAULT_FOLDERS[0].categories.indexOf(cat) !== -1;
+  }
+
+  function genId(prefix, taken) {
+    let id = "";
+    do {
+      id = prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    } while (taken(id));
+    return id;
+  }
+
+  // Non-destructive migration: every recipe without a folderId (all 102 exam menus
+  // and any previously saved personal recipe) goes into 조리기능사, and any category
+  // a recipe uses is added to its folder so nothing is ever hidden or lost.
+  (function migrateRecipeFolders() {
+    let foldersDirty = _foldersNeedSave;
+    const seeded = store.getItem(KEY_IDS) !== null;
+    for (const r of recipes) {
+      let dirty = false;
+      let f = folderById(r.folderId);
+      if (!f) {
+        r.folderId = DEFAULT_FOLDER_ID;
+        f = folderById(DEFAULT_FOLDER_ID);
+        dirty = true;
+      }
+      if (typeof r.cat !== "string") { r.cat = r.cat ? String(r.cat) : ""; dirty = true; }
+      if (r.cat === ALL_TAB) { r.cat = ""; dirty = true; }
+      const trimmedCat = r.cat.trim();
+      if (trimmedCat !== r.cat) { r.cat = trimmedCat; dirty = true; }
+      if (r.cat && f && f.categories.indexOf(r.cat) === -1) {
+        f.categories.push(r.cat);
+        foldersDirty = true;
+      }
+      if (dirty && seeded) {
+        store.setItem(KEY_RECIPE_PREFIX + r.id, JSON.stringify(r));
+      }
+    }
+    if (foldersDirty) saveFolders();
+    if (store.getItem(KEY_FOLDER_MIG) !== "1") store.setItem(KEY_FOLDER_MIG, "1");
+  })();
 
   // Timer state
   let timerTotalSec = 300;
@@ -4153,16 +4725,33 @@ button, input, textarea, select {
   let timerInterval = null;
 
   // DOM refs
+  const homeView = document.getElementById("home-view");
+  const folderView = document.getElementById("folder-view");
+  const homeMain = document.getElementById("home-main");
+  const homeSearchResults = document.getElementById("home-search-results");
+  const homeSearchSummary = document.getElementById("home-search-summary");
+  const homeResultGrid = document.getElementById("home-result-grid");
+  const folderGrid = document.getElementById("folder-grid");
+  const folderTitle = document.getElementById("folder-title");
+  const folderNote = document.getElementById("folder-note");
+  const btnEditFolder = document.getElementById("btn-edit-folder");
+  const btnDeleteFolder = document.getElementById("btn-delete-folder");
+  const folderDeleteConfirm = document.getElementById("folder-delete-confirm");
+  const folderDeleteMsg = document.getElementById("folder-delete-msg");
+  const catTabs = document.getElementById("cat-tabs");
+  const catDeleteConfirm = document.getElementById("cat-delete-confirm");
+  const catDeleteMsg = document.getElementById("cat-delete-msg");
   const grid = document.getElementById("recipe-grid");
-  const statRecipes = document.getElementById("stat-recipes");
-  const statPractices = document.getElementById("stat-practices");
-  const statToday = document.getElementById("stat-today");
+  const homeSearchInput = document.getElementById("home-search-input");
+  const homeSearchClear = document.getElementById("home-search-clear");
   const searchInput = document.getElementById("search-input");
   const searchClear = document.getElementById("search-clear");
 
   const detailOverlay = document.getElementById("detail-overlay");
   const formOverlay = document.getElementById("form-overlay");
   const convOverlay = document.getElementById("conv-overlay");
+  const folderOverlay = document.getElementById("folder-overlay");
+  const catOverlay = document.getElementById("cat-overlay");
 
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
@@ -4197,45 +4786,35 @@ button, input, textarea, select {
     });
   }
 
-  function renderStats() {
-    if (!statRecipes || !statPractices || !statToday) return;
-    statRecipes.textContent = String(recipes.length);
-    let total = 0;
-    for (const r of recipes) {
-      total += (getStat(r.id).count || 0);
-    }
-    statPractices.textContent = String(total);
-    statToday.textContent = fmtToday();
+  function recipeMatches(r, q, includeFolderName) {
+    const f = folderById(r.folderId);
+    const parts = [r.title, r.desc || "", r.cat || "", ...(r.ingredients || [])];
+    if (includeFolderName) parts.push(f ? f.name : "");
+    return parts.join(" ").toLowerCase().indexOf(q) !== -1;
   }
 
-  function renderGrid() {
-    renderStats();
-    const q = searchQuery.trim().toLowerCase();
-    const filtered = recipes.filter(r => {
-      const catOk = activeCat === "전체" || r.cat === activeCat;
-      if (!catOk) return false;
-      if (!q) return true;
-      const blob = [r.title, r.desc || "", r.cat, ...(r.ingredients || [])].join(" ").toLowerCase();
-      return blob.includes(q);
-    });
-
-    if (filtered.length === 0) {
-      grid.innerHTML = recipes.length === 0 ? `<div class="empty-state">아직 저장된 레시피가 없어요.<br>오른쪽 아래 <strong>+ 새 레시피</strong>로 첫 레시피를 추가해 보세요!</div>` : `<div class="empty-state">조건에 맞는 레시피가 없어요.<br>오른쪽 아래 <strong>+ 새 레시피</strong>로 직접 추가해 보세요!</div>`;
+  function renderTickets(container, list, opts) {
+    opts = opts || {};
+    if (list.length === 0) {
+      container.innerHTML = `<div class="empty-state">${opts.emptyHtml || "조건에 맞는 레시피가 없어요.<br>오른쪽 아래 <strong>+ 새 레시피</strong>로 직접 추가해 보세요!"}</div>`;
       return;
     }
-
-    grid.innerHTML = filtered.map(r => {
+    container.innerHTML = list.map(r => {
       const checks = getChecks(r.id);
       const stepTotal = (r.steps || []).length;
       const stepDone = (checks.step || []).length;
       const allDone = stepTotal > 0 && stepDone >= stepTotal;
       const stat = getStat(r.id);
-      const catClass = "ticket-cat exam";
+      const catLabel = r.cat || "미분류";
+      const f = folderById(r.folderId);
+      const folderTag = opts.showFolder
+        ? `<span class="ticket-cat folder-tag">${escapeHtml(f ? f.name : "폴더 없음")}</span>`
+        : "";
 
       return `
         <button class="ticket" type="button" data-id="${escapeHtml(r.id)}">
           <div class="ticket-top">
-            <span class="${catClass}">${escapeHtml(r.cat)}</span>
+            <span class="ticket-tags">${folderTag}<span class="ticket-cat ${r.cat ? "exam" : ""}">${escapeHtml(catLabel)}</span></span>
             <span class="ticket-time mono">
               <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-clock"></use></svg>
               ${escapeHtml(r.time || "-")}분
@@ -4254,9 +4833,331 @@ button, input, textarea, select {
       `;
     }).join("");
 
-    grid.querySelectorAll(".ticket").forEach(btn => {
+    container.querySelectorAll(".ticket").forEach(btn => {
       btn.addEventListener("click", () => openDetail(btn.dataset.id));
     });
+  }
+
+  // ---------- Home (folders) ----------
+  function renderHome() {
+    view = "home";
+    homeView.hidden = false;
+    folderView.hidden = true;
+    const q = homeQuery.trim().toLowerCase();
+    if (q) {
+      homeMain.hidden = true;
+      homeSearchResults.hidden = false;
+      const hits = recipes.filter(r => recipeMatches(r, q, true));
+      homeSearchSummary.innerHTML = `모든 폴더에서 <strong>${escapeHtml(homeQuery.trim())}</strong> 검색 결과 · ${hits.length}개`;
+      renderTickets(homeResultGrid, hits, {
+        showFolder: true,
+        emptyHtml: `‘${escapeHtml(homeQuery.trim())}’에 맞는 레시피가 없어요.<br>다른 검색어를 입력해 보세요.`
+      });
+      return;
+    }
+    homeMain.hidden = false;
+    homeSearchResults.hidden = true;
+    renderFolderCards();
+  }
+
+  function renderFolderCards() {
+    if (folders.length === 0) {
+      folderGrid.innerHTML = `<div class="empty-state">아직 폴더가 없어요.<br><strong>+ 폴더 추가</strong>로 첫 폴더를 만들어 보세요!</div>`;
+      return;
+    }
+    folderGrid.innerHTML = folders.map(f => {
+      const count = recipes.filter(r => r.folderId === f.id).length;
+      const preview = f.categories.length ? f.categories.join(" · ") : "카테고리 없음";
+      return `
+        <button class="folder-card" type="button" data-fid="${escapeHtml(f.id)}">
+          <span class="folder-ico" aria-hidden="true">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-folder"></use></svg>
+          </span>
+          <span class="folder-body">
+            <span class="folder-name">${escapeHtml(f.name)}</span>
+            <span class="folder-cats">${escapeHtml(preview)}</span>
+          </span>
+          <span class="folder-count"><strong>${count}</strong>개</span>
+          <span class="folder-chev" aria-hidden="true">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </span>
+        </button>
+      `;
+    }).join("");
+
+    folderGrid.querySelectorAll(".folder-card").forEach(btn => {
+      btn.addEventListener("click", () => openFolder(btn.dataset.fid));
+    });
+  }
+
+  // ---------- Folder (categories + recipes) ----------
+  function openFolder(id) {
+    const f = folderById(id);
+    if (!f) return;
+    openFolderId = id;
+    activeCat = ALL_TAB;
+    searchQuery = "";
+    searchInput.value = "";
+    searchClear.classList.remove("visible");
+    pendingDeleteCat = null;
+    catDeleteConfirm.classList.remove("open");
+    folderDeleteConfirm.classList.remove("open");
+    renderFolderView();
+    try { window.scrollTo(0, 0); } catch (err) {}
+  }
+
+  function goHome() {
+    openFolderId = null;
+    activeCat = ALL_TAB;
+    searchQuery = "";
+    searchInput.value = "";
+    searchClear.classList.remove("visible");
+    pendingDeleteCat = null;
+    catDeleteConfirm.classList.remove("open");
+    folderDeleteConfirm.classList.remove("open");
+    renderHome();
+    try { window.scrollTo(0, 0); } catch (err) {}
+  }
+
+  function renderCatTabs(f) {
+    const tabs = [ALL_TAB].concat(f.categories);
+    let html = tabs.map(cat => {
+      const active = cat === activeCat;
+      const deletable = cat !== ALL_TAB && !isProtectedCategory(f.id, cat);
+      if (active && deletable) {
+        return `<span class="tab-wrap has-x"><button class="tab-btn active" data-cat="${escapeHtml(cat)}" type="button" role="tab" aria-selected="true">${escapeHtml(cat)}</button><button class="tab-x" data-del-cat="${escapeHtml(cat)}" type="button" aria-label="${escapeHtml(cat)} 카테고리 삭제" title="카테고리 삭제"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button></span>`;
+      }
+      return `<button class="tab-btn${active ? " active" : ""}" data-cat="${escapeHtml(cat)}" type="button" role="tab" aria-selected="${active ? "true" : "false"}">${escapeHtml(cat)}</button>`;
+    }).join("");
+    html += `<button class="tab-add" type="button" aria-label="카테고리 추가"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>카테고리</button>`;
+    catTabs.innerHTML = html;
+
+    catTabs.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.cat;
+        pendingDeleteCat = null;
+        catDeleteConfirm.classList.remove("open");
+        renderFolderView();
+      });
+    });
+    catTabs.querySelectorAll(".tab-x").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        askDeleteCat(btn.dataset.delCat);
+      });
+    });
+    catTabs.querySelectorAll(".tab-add").forEach(btn => {
+      btn.addEventListener("click", openCatModal);
+    });
+  }
+
+  function renderFolderGrid(f) {
+    const q = searchQuery.trim().toLowerCase();
+    const all = recipes.filter(r => r.folderId === f.id);
+    const list = all.filter(r => {
+      if (activeCat !== ALL_TAB && (r.cat || "") !== activeCat) return false;
+      if (q && !recipeMatches(r, q, false)) return false;
+      return true;
+    });
+    let emptyHtml;
+    if (all.length === 0) {
+      emptyHtml = `이 폴더에는 아직 레시피가 없어요.<br>오른쪽 아래 <strong>+ 새 레시피</strong>로 첫 레시피를 추가해 보세요!`;
+    } else if (activeCat !== ALL_TAB && !q) {
+      emptyHtml = `‘${escapeHtml(activeCat)}’ 카테고리에는 아직 레시피가 없어요.<br>오른쪽 아래 <strong>+ 새 레시피</strong>로 추가해 보세요!`;
+    } else {
+      emptyHtml = `조건에 맞는 레시피가 없어요.<br>오른쪽 아래 <strong>+ 새 레시피</strong>로 직접 추가해 보세요!`;
+    }
+    renderTickets(grid, list, { emptyHtml: emptyHtml });
+  }
+
+  function renderFolderView() {
+    view = "folder";
+    const f = folderById(openFolderId);
+    if (!f) { openFolderId = null; renderHome(); return; }
+    homeView.hidden = true;
+    folderView.hidden = false;
+    folderTitle.textContent = f.name;
+    folderNote.hidden = f.id !== DEFAULT_FOLDER_ID;
+
+    const custom = !isProtectedFolder(f.id);
+    btnEditFolder.hidden = !custom;
+    btnDeleteFolder.hidden = !custom;
+    if (!custom) folderDeleteConfirm.classList.remove("open");
+
+    if (activeCat !== ALL_TAB && f.categories.indexOf(activeCat) === -1) activeCat = ALL_TAB;
+    renderCatTabs(f);
+    searchClear.classList.toggle("visible", searchQuery.length > 0);
+    renderFolderGrid(f);
+  }
+
+  function refreshList() {
+    if (view === "folder") renderFolderView();
+    else renderHome();
+  }
+
+  // ---------- Category add / delete ----------
+  function openCatModal() {
+    const f = folderById(openFolderId);
+    if (!f) return;
+    document.getElementById("cat-form-foldername").textContent = `‘${f.name}’ 폴더에 추가할 카테고리예요.`;
+    document.getElementById("new-cat-name").value = "";
+    openOverlay(catOverlay);
+    try { document.getElementById("new-cat-name").focus(); } catch (err) {}
+  }
+
+  function saveCategory() {
+    try {
+      const f = folderById(openFolderId);
+      if (!f) return;
+      const input = document.getElementById("new-cat-name");
+      const names = splitNames(input.value);
+      if (names.length === 0) {
+        toast("카테고리 이름을 입력해 주세요");
+        if (input.focus) input.focus();
+        return;
+      }
+      let added = 0;
+      for (const n of names) {
+        if (f.categories.indexOf(n) === -1) { f.categories.push(n); added += 1; }
+      }
+      if (added === 0) {
+        toast("이미 있는 카테고리예요");
+        return;
+      }
+      saveFolders();
+      closeOverlay(catOverlay);
+      if (names.length === 1) activeCat = names[0];
+      pendingDeleteCat = null;
+      catDeleteConfirm.classList.remove("open");
+      renderFolderView();
+      toast(`카테고리 ${added}개를 추가했어요`);
+    } catch (err) {
+      toast("저장 오류: " + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  function askDeleteCat(cat) {
+    const f = folderById(openFolderId);
+    if (!f || !cat || isProtectedCategory(f.id, cat)) return;
+    pendingDeleteCat = cat;
+    const n = recipes.filter(r => r.folderId === f.id && r.cat === cat).length;
+    catDeleteMsg.textContent = n > 0
+      ? `‘${cat}’ 카테고리를 삭제할까요? 이 카테고리의 레시피 ${n}개는 지워지지 않고 ‘미분류’로 남아요.`
+      : `‘${cat}’ 카테고리를 삭제할까요?`;
+    catDeleteConfirm.classList.add("open");
+  }
+
+  function cancelDeleteCat() {
+    pendingDeleteCat = null;
+    catDeleteConfirm.classList.remove("open");
+  }
+
+  function confirmDeleteCat() {
+    const f = folderById(openFolderId);
+    if (!f || !pendingDeleteCat) return;
+    const cat = pendingDeleteCat;
+    const idx = f.categories.indexOf(cat);
+    if (idx === -1 || isProtectedCategory(f.id, cat)) return;
+    persistSeedIfNeeded();
+    f.categories.splice(idx, 1);
+    let moved = 0;
+    for (const r of recipes) {
+      if (r.folderId === f.id && r.cat === cat) {
+        r.cat = "";
+        moved += 1;
+        store.setItem(KEY_RECIPE_PREFIX + r.id, JSON.stringify(r));
+      }
+    }
+    saveFolders();
+    pendingDeleteCat = null;
+    catDeleteConfirm.classList.remove("open");
+    if (activeCat === cat) activeCat = ALL_TAB;
+    renderFolderView();
+    toast(moved > 0 ? `카테고리를 삭제했어요 · 레시피 ${moved}개는 미분류로 남았어요` : "카테고리를 삭제했어요");
+  }
+
+  // ---------- Folder add / rename / delete ----------
+  function openFolderModal(folder) {
+    editingFolderId = folder ? folder.id : null;
+    document.getElementById("folder-form-title").textContent = folder ? "폴더 이름 변경" : "새 폴더 추가";
+    document.getElementById("fold-name").value = folder ? folder.name : "";
+    document.getElementById("fold-cats").value = "";
+    document.getElementById("fold-cats-field").hidden = !!folder;
+    document.getElementById("fold-edit-hint").hidden = !folder;
+    document.getElementById("btn-save-folder").textContent = folder ? "이름 저장" : "폴더 만들기";
+    openOverlay(folderOverlay);
+    try { document.getElementById("fold-name").focus(); } catch (err) {}
+  }
+
+  function saveFolder() {
+    try {
+      const nameInput = document.getElementById("fold-name");
+      const name = nameInput.value.trim();
+      if (!name) {
+        toast("폴더 이름을 입력해 주세요");
+        if (nameInput.focus) nameInput.focus();
+        return;
+      }
+      const dup = folders.some(f => f.id !== editingFolderId && f.name === name);
+      if (dup) {
+        toast("같은 이름의 폴더가 이미 있어요");
+        return;
+      }
+      if (editingFolderId) {
+        const f = folderById(editingFolderId);
+        if (!f) return;
+        f.name = name;
+        saveFolders();
+        closeOverlay(folderOverlay);
+        editingFolderId = null;
+        refreshList();
+        toast("폴더 이름을 바꿨어요");
+      } else {
+        const cats = splitNames(document.getElementById("fold-cats").value);
+        const id = genId("f_", x => !!folderById(x));
+        folders.push({ id: id, name: name, categories: cats });
+        saveFolders();
+        closeOverlay(folderOverlay);
+        editingFolderId = null;
+        if (view === "home") renderHome();
+        toast(`‘${name}’ 폴더를 만들었어요`);
+      }
+    } catch (err) {
+      toast("저장 오류: " + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  function askDeleteFolder() {
+    const f = folderById(openFolderId);
+    if (!f || isProtectedFolder(f.id)) return;
+    const n = recipes.filter(r => r.folderId === f.id).length;
+    folderDeleteMsg.textContent = n > 0
+      ? `‘${f.name}’ 폴더와 안의 레시피 ${n}개를 함께 삭제할까요? 삭제한 레시피의 체크·메모·실습 기록도 함께 지워지고 되돌릴 수 없어요.`
+      : `‘${f.name}’ 폴더를 삭제할까요?`;
+    folderDeleteConfirm.classList.add("open");
+  }
+
+  function cancelDeleteFolder() {
+    folderDeleteConfirm.classList.remove("open");
+  }
+
+  function confirmDeleteFolder() {
+    const f = folderById(openFolderId);
+    if (!f || isProtectedFolder(f.id)) return;
+    persistSeedIfNeeded();
+    const victims = recipes.filter(r => r.folderId === f.id);
+    for (const r of victims) {
+      store.removeItem(KEY_RECIPE_PREFIX + r.id);
+      store.removeItem(KEY_CHECK_PREFIX + r.id);
+      store.removeItem(KEY_NOTE_PREFIX + r.id);
+      store.removeItem(KEY_STAT_PREFIX + r.id);
+    }
+    recipes = recipes.filter(r => r.folderId !== f.id);
+    store.setItem(KEY_IDS, JSON.stringify(recipes.map(r => r.id)));
+    folders = folders.filter(x => x.id !== f.id);
+    saveFolders();
+    toast(victims.length > 0 ? `폴더와 레시피 ${victims.length}개를 삭제했어요` : "폴더를 삭제했어요");
+    goHome();
   }
 
   function openOverlay(el) {
@@ -4278,9 +5179,11 @@ button, input, textarea, select {
     document.getElementById("note-saved-hint").textContent = "";
 
     document.getElementById("detail-title").textContent = r.title;
+    const f = folderById(r.folderId);
+    document.getElementById("detail-folder").textContent = f ? f.name : "폴더 없음";
     const catEl = document.getElementById("detail-cat");
-    catEl.textContent = r.cat;
-    catEl.className = "ticket-cat exam";
+    catEl.textContent = r.cat || "미분류";
+    catEl.className = "ticket-cat" + (r.cat ? " exam" : "");
     document.getElementById("detail-time").textContent = `${r.time || "-"}분`;
 
     const stat = getStat(id);
@@ -4345,7 +5248,7 @@ button, input, textarea, select {
         cur[kind] = Array.from(arr);
         saveChecks(currentId, cur);
         renderDetailChecks();
-        renderGrid();
+        refreshList();
       });
     });
   }
@@ -4370,7 +5273,7 @@ button, input, textarea, select {
       gain.connect(ctx.destination);
       osc.start();
       osc.stop(ctx.currentTime + 0.6);
-    } catch {}
+    } catch (err) {}
   }
 
   function renderTimer() {
@@ -4443,7 +5346,7 @@ button, input, textarea, select {
     if (!currentId) return;
     saveChecks(currentId, { ing: [], step: [] });
     renderDetailChecks();
-    renderGrid();
+    refreshList();
     toast("체크를 초기화했어요");
   });
 
@@ -4464,7 +5367,7 @@ button, input, textarea, select {
     st.last = fmtFullDate();
     saveStat(currentId, st);
     document.getElementById("detail-stat-badge").textContent = `실습 ${st.count}회 · 최근 ${st.last}`;
-    renderGrid();
+    refreshList();
     toast(`실습 ${st.count}회 완료 도장 쾅!`);
   });
 
@@ -4487,16 +5390,51 @@ button, input, textarea, select {
     store.removeItem(KEY_STAT_PREFIX + currentId);
     currentId = null;
     closeOverlay(detailOverlay);
-    renderGrid();
+    refreshList();
     toast("레시피를 삭제했어요");
   });
 
-  // Add / Edit form
+  // Add / Edit form: folder + category dropdowns
+  function populateFolderSelect(selectedId) {
+    const sel = document.getElementById("f-folder");
+    sel.innerHTML = folders.map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.name)}</option>`).join("");
+    const target = selectedId && folderById(selectedId) ? selectedId : (folders[0] ? folders[0].id : "");
+    sel.value = target;
+    return target;
+  }
+
+  function populateCatSelect(folderId, selectedCat) {
+    const sel = document.getElementById("f-cat");
+    const f = folderById(folderId);
+    const cats = f ? f.categories.slice() : [];
+    let target = selectedCat;
+    if (target === undefined || target === null) target = cats.length ? cats[0] : "";
+    if (target && cats.indexOf(target) === -1) cats.push(target);
+    let html = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    html += `<option value="">미분류</option>`;
+    sel.innerHTML = html;
+    sel.value = target;
+    return target;
+  }
+
   function openForm(recipe) {
     editingId = recipe ? recipe.id : null;
     document.getElementById("form-title").textContent = recipe ? "레시피 수정" : "새 레시피 추가";
     document.getElementById("f-title").value = recipe ? recipe.title : "";
-    document.getElementById("f-cat").value = recipe ? recipe.cat : "한식";
+
+    let fid;
+    let cat;
+    if (recipe) {
+      fid = folderById(recipe.folderId) ? recipe.folderId : (folders[0] ? folders[0].id : "");
+      cat = recipe.cat || "";
+    } else {
+      const cur = view === "folder" && folderById(openFolderId) ? folderById(openFolderId) : folders[0];
+      fid = cur ? cur.id : "";
+      cat = (view === "folder" && cur && activeCat !== ALL_TAB) ? activeCat : undefined;
+    }
+    populateFolderSelect(fid);
+    populateCatSelect(fid, cat);
+
     document.getElementById("f-time").value = recipe && recipe.time ? recipe.time : "";
     document.getElementById("f-desc").value = recipe ? (recipe.desc || "") : "";
     document.getElementById("f-ing").value = recipe ? (recipe.ingredients || []).join("\n") : "";
@@ -4504,6 +5442,11 @@ button, input, textarea, select {
     document.getElementById("f-tips").value = recipe ? (recipe.tips || "") : "";
     openOverlay(formOverlay);
   }
+
+  document.getElementById("f-folder").addEventListener("change", () => {
+    const sel = document.getElementById("f-folder");
+    populateCatSelect(sel.value, undefined);
+  });
 
   document.getElementById("btn-add").addEventListener("click", () => openForm(null));
   document.getElementById("detail-edit").addEventListener("click", () => {
@@ -4520,16 +5463,28 @@ button, input, textarea, select {
       const title = titleInput.value.trim();
       if (!title) {
         toast("요리 이름을 입력해 주세요");
-        titleInput.focus();
+        if (titleInput.focus) titleInput.focus();
         return;
       }
 
       persistSeedIfNeeded();
-      const id = editingId || ("r_" + Date.now().toString(36));
+      const folderSel = document.getElementById("f-folder");
+      let fid = folderSel.value;
+      if (!folderById(fid)) fid = folders[0] ? folders[0].id : DEFAULT_FOLDER_ID;
+      const f = folderById(fid);
+      const catSel = document.getElementById("f-cat");
+      let cat = catSel.value || "";
+      if (cat && f && f.categories.indexOf(cat) === -1) {
+        f.categories.push(cat);
+        saveFolders();
+      }
+      const madeNew = !editingId;
+      const id = editingId || genId("r_", x => recipes.some(r => r.id === x));
       const item = {
-        id,
-        title,
-        cat: document.getElementById("f-cat").value,
+        id: id,
+        folderId: fid,
+        title: title,
+        cat: cat,
         time: parseInt(document.getElementById("f-time").value, 10) || 0,
         desc: document.getElementById("f-desc").value.trim(),
         ingredients: document.getElementById("f-ing").value.split("\n").map(s => s.trim()).filter(Boolean),
@@ -4538,7 +5493,7 @@ button, input, textarea, select {
       };
 
       store.setItem(KEY_RECIPE_PREFIX + id, JSON.stringify(item));
-      if (!editingId) {
+      if (madeNew) {
         recipes.unshift(item);
         store.setItem(KEY_IDS, JSON.stringify(recipes.map(r => r.id)));
         toast(_storageAvailable ? "새 레시피를 저장했어요" : "임시 저장됨 (이 창을 닫으면 사라져요)");
@@ -4549,7 +5504,7 @@ button, input, textarea, select {
 
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       closeOverlay(formOverlay);
-      renderGrid();
+      refreshList();
       openDetail(id);
     } catch (err) {
       toast("저장 오류: " + (err && err.message ? err.message : String(err)));
@@ -4558,6 +5513,32 @@ button, input, textarea, select {
 
   document.getElementById("btn-save-recipe").addEventListener("click", handleSaveRecipe);
   document.getElementById("recipe-form").addEventListener("submit", handleSaveRecipe);
+
+  // Folder & category modal buttons
+  document.getElementById("btn-add-folder").addEventListener("click", () => openFolderModal(null));
+  document.getElementById("btn-edit-folder").addEventListener("click", () => {
+    const f = folderById(openFolderId);
+    if (!f || isProtectedFolder(f.id)) return;
+    openFolderModal(f);
+  });
+  document.getElementById("btn-delete-folder").addEventListener("click", askDeleteFolder);
+  document.getElementById("btn-cancel-folder-delete").addEventListener("click", cancelDeleteFolder);
+  document.getElementById("btn-confirm-folder-delete").addEventListener("click", confirmDeleteFolder);
+  document.getElementById("btn-save-folder").addEventListener("click", saveFolder);
+  document.getElementById("folder-form-close").addEventListener("click", () => closeOverlay(folderOverlay));
+
+  document.getElementById("btn-save-cat").addEventListener("click", saveCategory);
+  document.getElementById("cat-form-close").addEventListener("click", () => closeOverlay(catOverlay));
+  document.getElementById("new-cat-name").addEventListener("keydown", (e) => {
+    if (e && e.key === "Enter") { if (e.preventDefault) e.preventDefault(); saveCategory(); }
+  });
+  document.getElementById("fold-name").addEventListener("keydown", (e) => {
+    if (e && e.key === "Enter") { if (e.preventDefault) e.preventDefault(); saveFolder(); }
+  });
+
+  document.getElementById("btn-back").addEventListener("click", goHome);
+  document.getElementById("btn-cancel-cat-delete").addEventListener("click", cancelDeleteCat);
+  document.getElementById("btn-confirm-cat-delete").addEventListener("click", confirmDeleteCat);
 
   // Converter
   const convVal = document.getElementById("conv-val");
@@ -4578,27 +5559,35 @@ button, input, textarea, select {
   convUnit.addEventListener("change", updateConv);
   updateConv();
 
-  // Tabs & search
-  document.querySelectorAll("#cat-tabs .tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      activeCat = btn.dataset.cat;
-      document.querySelectorAll("#cat-tabs .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-      renderGrid();
-    });
+  // Global (home) search across every folder
+  homeSearchInput.addEventListener("input", () => {
+    homeQuery = homeSearchInput.value;
+    homeSearchClear.classList.toggle("visible", homeQuery.length > 0);
+    if (view !== "home") { view = "home"; homeView.hidden = false; folderView.hidden = true; }
+    renderHome();
+  });
+  homeSearchClear.addEventListener("click", () => {
+    homeSearchInput.value = "";
+    homeQuery = "";
+    homeSearchClear.classList.remove("visible");
+    renderHome();
+    try { homeSearchInput.focus(); } catch (err) {}
   });
 
+  // In-folder search
   searchInput.addEventListener("input", () => {
     searchQuery = searchInput.value;
     searchClear.classList.toggle("visible", searchQuery.length > 0);
-    renderGrid();
+    const f = folderById(openFolderId);
+    if (view === "folder" && f) renderFolderGrid(f);
   });
-
   searchClear.addEventListener("click", () => {
     searchInput.value = "";
     searchQuery = "";
     searchClear.classList.remove("visible");
-    renderGrid();
-    searchInput.focus();
+    const f = folderById(openFolderId);
+    if (view === "folder" && f) renderFolderGrid(f);
+    try { searchInput.focus(); } catch (err) {}
   });
 
   // Close controls
@@ -4607,14 +5596,14 @@ button, input, textarea, select {
   document.getElementById("conv-close").addEventListener("click", () => closeOverlay(convOverlay));
   document.getElementById("btn-open-conv").addEventListener("click", () => openOverlay(convOverlay));
 
-  [detailOverlay, formOverlay, convOverlay].forEach(ov => {
+  [detailOverlay, formOverlay, convOverlay, folderOverlay, catOverlay].forEach(ov => {
     ov.addEventListener("click", (e) => {
       if (e.target === ov) closeOverlay(ov);
     });
   });
 
   // Initial render
-  renderGrid();
+  renderHome();
   renderTimer();
 })();
 </script>
